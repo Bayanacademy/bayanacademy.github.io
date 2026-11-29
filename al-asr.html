@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سورة العصر | واحة بيان - أكاديمية بيان</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7EF; --card:#FFFFFF; --ink:#1E2B28; --muted:#5E6B67;
+  --pri:#24578F; --pri-2:#3A72AE; --pri-soft:#E5EDF7;
+  --gold:#D4A23A; --gold-soft:#FBF1D9;
+  --sun:#E07A3F; --sky:#3A7BC8; --rose:#C9506B; --violet:#7A5BC4;
+  --ok:#2E9E5B; --bad:#D2483F; --line:#E9E2D3;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Cairo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;
+  background-image:radial-gradient(circle at 10% 0%,#F6E9C9 0,transparent 40%),radial-gradient(circle at 100% 100%,#E3ECF7 0,transparent 45%);
+  min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 18px 60px}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:92px;height:92px;border-radius:50%;object-fit:contain;background:#F8F7F3;border:4px solid var(--gold);box-shadow:0 6px 18px rgba(212,162,58,.3);flex:0 0 auto}
+.clogo{width:130px;height:130px;border-radius:50%;object-fit:contain;display:block;margin:0 auto 10px;position:relative;z-index:1;background:#F8F7F3;border:4px solid var(--gold);box-shadow:0 6px 18px rgba(212,162,58,.35)}
+.brand h1{margin:0;font-size:24px;font-weight:800;color:var(--pri)}
+.brand p{margin:0;font-size:13px;color:var(--muted)}
+.stars{display:flex;align-items:center;gap:8px;background:var(--gold-soft);border:2px solid #F0D9A8;color:#8A5F12;padding:6px 16px;border-radius:999px;font-weight:800;font-size:18px}
+.stars .s{font-size:22px;display:inline-block}
+.stars.pop .s{animation:pop .5s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6) rotate(-15deg)}100%{transform:scale(1)}}
+.contact{display:flex;align-items:center;gap:8px;background:#E7F6EC;border:2px solid #BFE6CC;color:#1C7A43;padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;direction:rtl}
+.contact span{direction:ltr;unicode-bidi:isolate}
+.hright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* steps nav */
+nav.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+nav.steps button{flex:0 0 auto;border:2px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;transition:.2s}
+nav.steps button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;margin-left:6px}
+nav.steps button.active{background:var(--pri);border-color:var(--pri);color:#fff}
+nav.steps button.active .n{background:#fff;color:var(--pri)}
+nav.steps button.done .n{background:var(--ok);color:#fff}
+
+/* sections */
+section{display:none;animation:fade .35s ease}
+section.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:0 10px 30px rgba(60,50,20,.07);border:1px solid var(--line);margin-bottom:16px}
+h2{margin:0 0 6px;font-size:26px;font-weight:800;color:var(--pri)}
+h3{margin:0 0 8px;font-size:20px;font-weight:800;color:var(--pri)}
+.lead{color:var(--muted);margin:0 0 18px;font-size:16px}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.btn{border:none;background:var(--pri);color:#fff;padding:12px 24px;border-radius:14px;font-size:16px;font-weight:700;box-shadow:0 6px 14px rgba(36,87,143,.25);transition:.15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.ghost{background:#fff;color:var(--pri);border:2px solid var(--pri-soft);box-shadow:none}
+.btn.gold{background:var(--gold);box-shadow:0 6px 14px rgba(212,162,58,.3)}
+.btn.green{background:var(--ok);box-shadow:0 6px 14px rgba(46,158,91,.3)}
+.btn.sm{padding:8px 14px;font-size:14px}
+
+/* intro */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+.hero .big{font-size:34px;font-weight:800;line-height:1.4;margin:0 0 10px}
+.hero .big em{font-style:normal;color:var(--sun)}
+.clock{width:100%;max-width:260px;margin:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.fact{background:var(--pri-soft);border-radius:16px;padding:14px;text-align:center}
+.fact b{display:block;font-size:30px;color:var(--pri);line-height:1.2}
+.fact span{font-size:14px;color:var(--muted)}
+.quote{margin-top:18px;background:var(--gold-soft);border-right:5px solid var(--gold);padding:14px 18px;border-radius:12px;font-size:16px}
+.quote small{display:block;color:var(--muted);margin-top:4px}
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.roadmap span{background:#fff;border:2px dashed var(--gold);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+
+/* mushaf */
+.mushaf{background:linear-gradient(#FFFDF7,#FFF8E8);border:3px double var(--gold);border-radius:22px;padding:26px 22px;text-align:center}
+.basmala{font-family:"Amiri Quran","Amiri",serif;font-size:30px;color:var(--pri);margin-bottom:10px}
+.ayat{font-family:"Amiri Quran","Amiri",serif;font-size:38px;line-height:2.3}
+.w{display:inline-block;padding:0 6px;border-radius:10px;cursor:pointer;transition:.15s;position:relative}
+.w:hover{background:var(--gold-soft)}
+.w.sel{background:var(--pri);color:#fff}
+.num{font-family:"Amiri",serif;color:var(--gold);font-size:30px;margin:0 4px}
+.meaning{min-height:92px;margin-top:16px;background:var(--pri-soft);border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:center;font-size:18px}
+.meaning .ico{font-size:36px}
+.meaning b{color:var(--pri);font-family:"Amiri";font-size:26px}
+.toggle{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.chip{border:2px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.chip.on{border-color:var(--pri);background:var(--pri);color:#fff}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.tj .t-qamari{color:var(--sky)}
+.tj .t-shamsi{color:var(--rose)}
+.tj .t-ghunna{color:var(--sun)}
+.tj .t-ikhfa{color:var(--violet)}
+.legend{display:none;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:700}
+.legend.show{display:flex}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:6px;vertical-align:middle}
+
+/* tafsir */
+.tafsir{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start}
+.timg svg{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.tayah{font-family:"Amiri Quran","Amiri",serif;font-size:30px;color:var(--pri);background:var(--gold-soft);border-radius:14px;padding:4px 16px;display:inline-block;margin-bottom:6px;line-height:2}
+.ttitle{font-size:22px;font-weight:800;margin:2px 0 6px}
+.tsimple{font-size:17px;margin:0}
+.src{background:#F7F4EC;border-right:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin-top:10px;font-family:"Amiri",serif;font-size:19px;line-height:1.8}
+.src small{display:block;font-family:"Cairo";font-size:13px;color:var(--muted)}
+.note{background:#FDF0EE;border-right:4px solid var(--rose);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tchip{background:var(--pri-soft);color:var(--pri);padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.col{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
+.col b{color:var(--pri)}
+.tnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:6px;background:var(--line);cursor:pointer;transition:.2s}
+.dots i.on{background:var(--pri);width:26px}
+.dots i.seen{background:var(--gold)}
+.srcs{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+
+/* recitation */
+.rep{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:center}
+.plantbox{display:flex;gap:12px;align-items:flex-end;justify-content:center}
+#plant{width:100%;max-width:290px;display:block}
+.tube{width:36px;height:250px;border:3px solid var(--sky);border-radius:18px;position:relative;overflow:hidden;background:#fff;flex:0 0 auto}
+.tube i{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(#8FD0F5,#3A7BC8);height:0;transition:height .6s}
+.tube b{position:absolute;top:-30px;left:0;right:0;text-align:center;font-size:20px}
+.grow{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+#petals,#fcenter{transform-origin:50% 50%}
+.levels{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.repLabel{text-align:center;font-weight:800;font-size:18px;color:var(--pri)}
+.repTxt{font-family:"Amiri Quran","Amiri",serif;font-size:32px;line-height:2.1;text-align:center;background:linear-gradient(#FFFDF7,#FFF8E8);border:3px double var(--gold);border-radius:20px;padding:14px 16px;margin:10px 0;min-height:100px;display:flex;align-items:center;justify-content:center}
+.repTxt.small{font-size:24px}
+.counter{display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.counter i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ok);display:inline-block}
+.counter i.on{background:var(--ok)}
+.bigbtn{display:block;margin:0 auto;font-size:21px;padding:16px 30px;border-radius:20px}
+.garden{display:flex;gap:10px;justify-content:center;align-items:center;font-size:38px;min-height:60px;background:#F2F8EC;border-radius:16px;margin-top:14px;padding:6px}
+.garden small{font-size:14px;color:var(--muted)}
+.drop{transition:transform .9s ease-in,opacity .9s}
+
+/* practical */
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.ap{border-radius:18px;padding:14px;background:#fff;border:2px solid var(--line)}
+.ap .e{font-size:34px}
+.ap h4{margin:2px 0 6px;font-size:17px;color:var(--pri)}
+.ap ul{margin:0;padding:0 18px 0 0;font-size:14.5px}
+.sahaba{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#FFF5DD,#F3EBD6);border-radius:18px;padding:16px 18px;margin-top:14px;font-size:16px}
+.sahaba .e{font-size:44px}
+.sahaba small{display:block;color:var(--muted)}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.ppanel{display:none}.ppanel.show{display:block;animation:fade .3s}
+.weekwrap{overflow-x:auto}
+.week{display:grid;grid-template-columns:170px repeat(7,1fr);gap:5px;min-width:600px;font-size:14px;align-items:center}
+.week .h{font-weight:800;text-align:center;color:var(--muted)}
+.week .tk{font-weight:700}
+.cell{height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:18px;transition:.15s}
+.cell.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.badge{text-align:center;font-weight:800;font-size:18px;margin-top:12px;min-height:30px}
+.plan{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:170px 1fr 60px;gap:10px;align-items:center}
+.prow input{width:100%;accent-color:var(--pri)}
+.prow b{text-align:center}
+.stack{display:flex;height:34px;border-radius:12px;overflow:hidden;background:var(--line);margin-top:14px}
+.stack span{height:100%;display:grid;place-items:center;font-size:16px;transition:width .3s;overflow:hidden}
+.pfb{background:var(--pri-soft);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:15.5px}
+.acard{border-radius:22px;padding:28px 20px;text-align:center;color:#fff;margin-top:14px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.acard .to{font-size:18px;opacity:.95}
+.acard .msg{font-size:28px;font-weight:800;margin:10px 0}
+.acard .ay{font-family:"Amiri Quran","Amiri",serif;font-size:22px;opacity:.95}
+.acard .from{font-size:14px;opacity:.85;margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:10px}
+.row input{font-size:17px;padding:9px 14px;border-radius:14px;border:2px solid var(--line);min-width:220px;text-align:center}
+.jar{width:220px;height:250px;border:5px solid #8FB8C9;border-top:none;border-radius:0 0 46px 46px;position:relative;margin:30px auto 10px;background:rgba(200,230,240,.25)}
+.jar:before{content:"";position:absolute;top:-22px;left:-14px;right:-14px;height:18px;background:#C8693F;border-radius:8px}
+.mb{position:absolute;width:24px;height:24px;border-radius:50%;box-shadow:inset -4px -4px 0 rgba(0,0,0,.15),inset 3px 3px 0 rgba(255,255,255,.4);animation:dropIn .5s ease-out}
+@keyframes dropIn{from{transform:translateY(-200px)}to{transform:none}}
+.legend2{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:14px;font-weight:700}
+#tree{width:100%;max-width:380px;display:block;margin:0 auto}
+.deeds{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.deeds span{background:#EAF7EF;color:#1C7A43;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+
+/* activities hub */
+.hub{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 8px;text-align:center;font-weight:800;font-size:15.5px;position:relative;transition:.15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--pri)}
+.tile .e{font-size:38px;display:block}
+.tile.done{border-color:var(--ok);background:#F2FBF5}
+.tile.done:after{content:"✅";position:absolute;top:6px;left:8px;font-size:18px}
+.act{display:none}.act.show{display:block;animation:fade .3s}
+
+/* tajweed cards */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.rule{border-radius:16px;padding:14px;color:#fff}
+.rule h4{margin:0 0 4px;font-size:17px}
+.rule p{margin:0;font-size:13.5px;opacity:.95}
+.rule.q{background:var(--sky)} .rule.s{background:var(--rose)} .rule.g{background:var(--sun)} .rule.i{background:var(--violet)}
+.task{font-size:20px;font-weight:800;text-align:center;margin:6px 0 4px}
+.task .tag{padding:2px 12px;border-radius:999px;color:#fff}
+.sub{text-align:center;color:var(--muted);margin:0 0 10px}
+.w.hit{background:var(--ok)!important;color:#fff}
+.w.miss{animation:shake .4s;background:#FBE1DE}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* order game */
+.slots{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.slot{min-height:64px;border:3px dashed var(--line);border-radius:16px;display:flex;align-items:center;gap:12px;padding:6px 14px;font-family:"Amiri Quran","Amiri";font-size:28px;background:#FFFDF7}
+.slot .k{font-family:"Cairo";font-size:14px;font-weight:800;color:#fff;background:var(--gold);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:0 0 auto}
+.slot.fill{border-style:solid;border-color:var(--ok);background:#EAF7EF}
+.pieces{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.piece{font-family:"Amiri Quran","Amiri";font-size:26px;border:2px solid var(--pri-soft);background:#fff;padding:8px 18px;border-radius:14px;box-shadow:0 4px 0 var(--pri-soft);transition:.15s}
+.piece:hover{transform:translateY(-2px)}
+.piece.used{visibility:hidden}
+
+/* keys game */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.key{border-radius:18px;padding:14px 10px;text-align:center;border:3px solid transparent;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.06);font-weight:800;font-size:16px;transition:.15s}
+.key .e{font-size:34px;display:block}
+.key:hover{transform:translateY(-3px)}
+.key.k1{border-color:#BFE3D6} .key.k2{border-color:#F7D9A6} .key.k3{border-color:#C9DCF3} .key.k4{border-color:#E6CDEB}
+.scene{background:linear-gradient(135deg,#FFF8E8,#F2EEE3);border-radius:18px;padding:22px;text-align:center;font-size:21px;font-weight:700;min-height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;margin-bottom:14px}
+.scene .e{font-size:44px}
+.fb{text-align:center;font-weight:800;min-height:30px;font-size:17px}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--gold));width:0;transition:.4s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.two .btn{font-size:20px;padding:16px}
+
+/* match */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{min-height:88px;border-radius:14px;border:2px solid var(--pri);background:repeating-linear-gradient(45deg,var(--pri),var(--pri) 8px,var(--pri-2) 8px,var(--pri-2) 16px);color:transparent;font-weight:800;font-size:15.5px;display:grid;place-items:center;padding:6px;transition:.2s}
+.mcard.open{background:#fff;color:var(--ink)}
+.mcard.qq.open{font-family:"Amiri Quran","Amiri",serif;font-size:24px;color:var(--pri)}
+.mcard.ok{background:#EAF7EF!important;border-color:var(--ok);color:var(--ok)!important}
+
+/* fill */
+.fillq{font-family:"Amiri Quran","Amiri",serif;font-size:32px;text-align:center;line-height:2.2;margin-bottom:12px}
+.blank{display:inline-block;min-width:110px;border-bottom:3px dashed var(--gold);color:var(--ok)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px;font-size:18px;font-weight:700;transition:.15s}
+.opt.qf{font-family:"Amiri Quran","Amiri",serif;font-size:26px;font-weight:400}
+.opt:hover{border-color:var(--pri)}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:#FBE1DE;border-color:var(--bad);animation:shake .4s}
+
+/* memorize */
+.mem .w.hide{color:transparent;background:repeating-linear-gradient(45deg,#F1E6CC,#F1E6CC 6px,#F8F0DC 6px,#F8F0DC 12px);border-radius:10px}
+.mem .w.hide.peek{color:var(--pri);background:var(--pri-soft)}
+.tip{background:var(--pri-soft);padding:12px 16px;border-radius:14px;font-size:15px;margin-top:14px}
+
+/* quiz */
+.q{font-size:22px;font-weight:800;margin:4px 0 14px;text-align:center}
+
+/* certificate */
+.namebox{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.namebox input{font-size:18px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);min-width:240px;text-align:center}
+.cert{position:relative;background:#FFFDF6;border:10px solid var(--pri);outline:3px solid var(--gold);outline-offset:-20px;border-radius:12px;padding:44px 30px;text-align:center;overflow:hidden}
+.cert:before,.cert:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,var(--gold-soft),transparent 70%)}
+.cert:before{top:-40px;right:-40px}.cert:after{bottom:-40px;left:-40px}
+.cert .t1{font-size:16px;color:var(--muted);letter-spacing:1px}
+.cert .t2{font-family:"Amiri";font-size:44px;color:var(--pri);font-weight:700;margin:4px 0}
+.cert .nm{font-family:"Amiri";font-size:40px;color:var(--gold);border-bottom:2px dashed var(--gold);display:inline-block;padding:0 20px;min-width:200px;margin:6px 0 10px}
+.cert .t3{font-size:18px}
+.cert .big-stars{font-size:30px;margin:10px 0}
+.cert .sign{display:flex;justify-content:space-between;margin-top:24px;font-size:14px;color:var(--muted)}
+.cert .reg{margin-top:14px;font-size:15px;color:var(--pri);font-weight:700}
+.cert .reg span{direction:ltr;unicode-bidi:isolate}
+
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--pri);font-weight:700;text-decoration:none}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+
+/* ===== cheerful 3D theme ===== */
+body{background-color:#FFF9EE;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23D4A23A' stroke-opacity='.13' stroke-width='1.6'%3E%3Crect x='27' y='27' width='36' height='36'/%3E%3Crect x='27' y='27' width='36' height='36' transform='rotate(45 45 45)'/%3E%3Ccircle cx='45' cy='45' r='7'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 8% 0%,#FFE3B8 0,transparent 38%),radial-gradient(circle at 100% 30%,#FFD9EA 0,transparent 35%),radial-gradient(circle at 0% 100%,#D7F3E3 0,transparent 40%),radial-gradient(circle at 100% 100%,#DCEBFF 0,transparent 45%)}
+h1,h2,h3,.ttitle,.fact b,.cert .t2{font-family:"Baloo Bhaijaan 2","Cairo",sans-serif}
+h2{display:flex;align-items:center;gap:10px;font-size:28px}
+h3{display:flex;align-items:center;gap:8px}
+.i3d{display:inline-block;vertical-align:middle;flex:0 0 auto;overflow:visible}
+.garland{position:relative;height:84px;max-width:1000px;margin:0 auto -30px;pointer-events:none;border-top:3px dotted #E9B949}
+.lan{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:swing 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.lan i{display:block;width:2px;height:22px;background:#C98A12}
+.lan.short i{height:8px}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.card{position:relative;overflow:hidden;border-radius:26px;border:2px solid #F3E6C8}
+.card:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#F27BAA,#F5B82E,#3FB36B,#4A90E2,#9B6BE8)}
+.btn{box-shadow:0 5px 0 #173C66;border-radius:16px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #173C66}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #173C66}
+.btn.ghost{box-shadow:0 4px 0 #C9D7EA}
+.btn.ghost:hover{box-shadow:0 6px 0 #C9D7EA}
+.btn.gold{box-shadow:0 5px 0 #A67A1C}
+.btn.green{box-shadow:0 5px 0 #1D6B3D}
+nav.steps button{display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 #EADFC6}
+nav.steps button.active{box-shadow:0 3px 0 #173C66}
+nav.steps button.done{border-color:#9ED8B4}
+.tile{border-radius:22px;box-shadow:0 5px 0 #EADFC6;background:linear-gradient(#fff,#FFF9EE)}
+.tile:hover{box-shadow:0 8px 0 #EADFC6}
+.tile .e{display:block;margin-bottom:4px}
+.ap{border-radius:22px;box-shadow:0 5px 0 #EADFC6}
+.ap:nth-child(1){background:linear-gradient(#fff,#FFF4D9)}.ap:nth-child(2){background:linear-gradient(#fff,#FFE8EC)}.ap:nth-child(3){background:linear-gradient(#fff,#FFEFE0)}.ap:nth-child(4){background:linear-gradient(#fff,#E6F0FF)}.ap:nth-child(5){background:linear-gradient(#fff,#E5F7EC)}
+.roadmap span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #F3E2B6;box-shadow:0 3px 0 #F3E2B6}
+.key .e{display:block;margin-bottom:4px}
+.fact{box-shadow:0 4px 0 #CFDDF0}
+@media (max-width:760px){.garland{height:62px;margin-bottom:-4px}.lan:nth-child(n+5){display:none}}
+
+@media (max-width:760px){
+  .hero,.tafsir,.rep{grid-template-columns:1fr}
+  .rules,.keys,.hub{grid-template-columns:repeat(2,1fr)}
+  .mgrid{grid-template-columns:repeat(3,1fr)}
+  .opts{grid-template-columns:1fr}
+  .ayat{font-size:30px}
+  .hero .big{font-size:26px}
+  .repTxt{font-size:26px}
+  .repTxt.small{font-size:20px}
+  .prow{grid-template-columns:120px 1fr 44px;font-size:14px}
+  .cols2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<radialGradient id="c-gold" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFEDB5"/><stop offset=".55" stop-color="#F5B82E"/><stop offset="1" stop-color="#C98A12"/></radialGradient>
+<radialGradient id="c-blue" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C9E5FF"/><stop offset=".55" stop-color="#4A90E2"/><stop offset="1" stop-color="#2A5DA8"/></radialGradient>
+<radialGradient id="c-green" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C8F5C8"/><stop offset=".55" stop-color="#3FB36B"/><stop offset="1" stop-color="#1F7A45"/></radialGradient>
+<radialGradient id="c-teal" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#BDF5EE"/><stop offset=".55" stop-color="#2BB3A3"/><stop offset="1" stop-color="#167A70"/></radialGradient>
+<radialGradient id="c-red" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFC9CF"/><stop offset=".55" stop-color="#EF4F63"/><stop offset="1" stop-color="#B5273A"/></radialGradient>
+<radialGradient id="c-pink" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFDDEB"/><stop offset=".55" stop-color="#F27BAA"/><stop offset="1" stop-color="#C24B7D"/></radialGradient>
+<radialGradient id="c-purple" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#E8DAFF"/><stop offset=".55" stop-color="#9B6BE8"/><stop offset="1" stop-color="#6A3DBA"/></radialGradient>
+<radialGradient id="c-orange" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE0BD"/><stop offset=".55" stop-color="#F28C38"/><stop offset="1" stop-color="#C25E12"/></radialGradient>
+<radialGradient id="c-brown" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#EBC9A6"/><stop offset=".55" stop-color="#A9713F"/><stop offset="1" stop-color="#6E4422"/></radialGradient>
+<radialGradient id="c-cream" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FFF4DC"/><stop offset="1" stop-color="#E6CC98"/></radialGradient>
+<radialGradient id="c-glass" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#F2FBFF" stop-opacity=".95"/><stop offset=".6" stop-color="#C6EAF8" stop-opacity=".85"/><stop offset="1" stop-color="#8CC9E4" stop-opacity=".9"/></radialGradient>
+<radialGradient id="c-gray" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F7F7F7"/><stop offset=".55" stop-color="#C9CED6"/><stop offset="1" stop-color="#8E96A3"/></radialGradient>
+<filter id="c-sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#3a2a00" flood-opacity=".25"/></filter>
+</defs></svg>
+<div class="garland" aria-hidden="true">
+  <span class="lan" style="right:6%;--d:0s"><i></i><b data-ic="lantern" data-s="56"></b></span>
+  <span class="lan short" style="right:24%;--d:.6s"><i></i><b data-ic="star" data-s="34"></b></span>
+  <span class="lan" style="right:42%;--d:1.1s"><i></i><b data-ic="crescent" data-s="48"></b></span>
+  <span class="lan short" style="left:40%;--d:.3s"><i></i><b data-ic="star" data-s="30"></b></span>
+  <span class="lan" style="left:22%;--d:.9s"><i></i><b data-ic="lantern" data-s="50"></b></span>
+  <span class="lan short" style="left:5%;--d:1.4s"><i></i><b data-ic="crescent" data-s="40"></b></span>
+</div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div><h1>رحلة سورة العصر</h1><p><a href="index.html" style="color:inherit">🌴 واحة بيان • كل السور</a></p></div>
+    </div>
+    <div class="hright">
+      <a class="contact" href="https://wa.me/201559441925" target="_blank" rel="noopener">📲 واتساب: <span>01559441925</span></a>
+      <div class="stars" id="stars"><span class="s">⭐</span><span id="scount">0</span> نجمة</div>
+    </div>
+    <img class="logo" src="logo.png" alt="شعار أكاديمية بيان" onerror="this.style.display='none'">
+  </header>
+
+  <nav class="steps" id="nav"></nav>
+
+  <!-- 0 intro -->
+  <section data-title="البداية" data-ic="crescent">
+    <div class="card">
+      <div class="hero">
+        <div>
+          <p class="big">تعرف إن ربنا <em>أقسم بالوقت</em>؟<br>وقال إن الإنسان في خسارة.. إلا اللي عنده 4 صفات بس!</p>
+          <p class="lead">تعالَ نكتشف مع بعض الصفات دي، وإزاي نكون من أصحابها 🤍</p>
+          <div class="facts">
+            <div class="fact"><b>103</b><span>رقم السورة</span></div>
+            <div class="fact"><b>3</b><span>آيات بس</span></div>
+            <div class="fact"><b>مكية</b><span>نزلت في مكة</span></div>
+          </div>
+        </div>
+        <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" fill="#fff" stroke="#24578F" stroke-width="8"/>
+          <circle cx="100" cy="100" r="74" fill="#FBF0D9"/>
+          <g stroke="#24578F" stroke-width="4" stroke-linecap="round">
+            <line x1="100" y1="30" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="170"/>
+            <line x1="30" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="170" y2="100"/>
+          </g>
+          <line id="hh" x1="100" y1="100" x2="100" y2="58" stroke="#D4A23A" stroke-width="7" stroke-linecap="round"/>
+          <line id="mh" x1="100" y1="100" x2="138" y2="100" stroke="#24578F" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="7" fill="#24578F"/>
+        </svg>
+      </div>
+      <div class="quote">قال الإمام الشافعي رحمه الله: «لو تدبّر الناس هذه السورة لوسعتهم».
+        <small>ذكره ابن كثير في تفسيره. يعني السورة الصغيرة دي فيها طريق النجاة كله!</small></div>
+      <div class="roadmap"><span><i data-ic="quran"></i>السورة</span><span><i data-ic="frame"></i>التفسير المصور</span><span><i data-ic="flower"></i>الترديد</span><span><i data-ic="puzzle"></i>الأنشطة</span><span><i data-ic="trophy"></i>المسابقة</span><span><i data-ic="home"></i>الواجب</span><span><i data-ic="star"></i>الشهادة</span></div>
+    </div>
+    <div class="next"><span></span><button class="btn" data-go="1">يلا نبدأ ←</button></div>
+  </section>
+
+  <!-- 1 surah -->
+  <section data-title="السورة" data-ic="quran">
+    <div class="card">
+      <h2><i data-ic="quran"></i>سورة العصر</h2>
+      <p class="lead">اقرأ السورة، واضغط على أي كلمة عشان تعرف معناها. كل كلمة جديدة = نجمة ⭐</p>
+      <div class="mushaf">
+        <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="ayat" id="ayatMeaning"></div>
+        <div class="legend" id="legend">
+          <span><i class="dot" style="background:var(--sky)"></i>لام قمرية</span>
+          <span><i class="dot" style="background:var(--rose)"></i>لام شمسية</span>
+          <span><i class="dot" style="background:var(--sun)"></i>غنة (نون مشددة)</span>
+          <span><i class="dot" style="background:var(--violet)"></i>إخفاء</span>
+        </div>
+      </div>
+      <div class="toggle"><button class="chip" id="tjBtn">🎨 لوّن أحكام التجويد</button></div>
+      <div class="meaning" id="meaning"><span class="ico">💡</span><span>اختار كلمة من الآيات..</span></div>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="0">→ رجوع</button><button class="btn" data-go="2">التفسير المصور ←</button></div>
+  </section>
+
+  <!-- 2 illustrated tafsir -->
+  <section data-title="التفسير المصور" data-ic="frame">
+    <div class="card">
+      <h2><i data-ic="frame"></i>التفسير المصور</h2>
+      <p class="lead">كل صورة بتشرح جزء من السورة. اقرأ الشرح، وشوف قال العلماء إيه في التفسير.</p>
+      <div class="tafsir">
+        <div class="timg" id="tImg"></div>
+        <div>
+          <div class="tayah" id="tAyah"></div>
+          <div class="ttitle" id="tTitle"></div>
+          <p class="tsimple" id="tSimple"></p>
+          <div id="tExtra"></div>
+          <div id="tSrc"></div>
+        </div>
+      </div>
+      <div class="tnav">
+        <button class="btn ghost sm" id="tPrev">→ اللي قبلها</button>
+        <div class="dots" id="tDots"></div>
+        <button class="btn sm" id="tNext">اللي بعدها ←</button>
+      </div>
+      <p class="srcs">📚 المصادر: تفسير ابن كثير • تفسير السعدي • التفسير الميسر</p>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="1">→ رجوع</button><button class="btn" data-go="3">الترديد ←</button></div>
+  </section>
+
+  <!-- 3 recitation -->
+  <section data-title="الترديد" data-ic="flower">
+    <div class="card">
+      <h2><i data-ic="flower"></i>ردّد واسقِ وردتك</h2>
+      <p class="lead">ردّد الآية مع المعلمة، وبعد كل مرة اضغط الزرار. كل ترديد بيسقي الوردة ويخليها تكبر.. كمّل لحد ما تتفتح خالص! 💧</p>
+      <div class="levels" id="repLevels"></div>
+      <div class="rep">
+        <div class="plantbox">
+          <svg id="plant" viewBox="0 0 300 330" aria-hidden="true">
+            <defs><linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F1FB"/><stop offset="1" stop-color="#FFF8E8"/></linearGradient></defs>
+            <rect width="300" height="330" rx="24" fill="url(#g-sky)"/>
+            <circle cx="54" cy="54" r="22" fill="#FFD34D"/>
+            <g stroke="#FFD34D" stroke-width="4" stroke-linecap="round"><line x1="54" y1="18" x2="54" y2="24"/><line x1="18" y1="54" x2="24" y2="54"/><line x1="84" y1="54" x2="90" y2="54"/><line x1="54" y1="84" x2="54" y2="90"/><line x1="29" y1="29" x2="33" y2="33"/><line x1="79" y1="29" x2="75" y2="33"/></g>
+            <path id="stem" d="M150 262 C138 228 164 196 150 160 C144 145 150 132 150 122" fill="none" stroke="#3E9B4F" stroke-width="7" stroke-linecap="round"/>
+            <g id="leaf1" class="grow"><path d="M147 224 C120 218 106 200 110 188 C130 190 146 204 147 224Z" fill="#59B36B"/></g>
+            <g id="leaf2" class="grow"><path d="M154 186 C182 180 194 162 190 150 C170 152 156 166 154 186Z" fill="#59B36B"/></g>
+            <g id="bud" class="grow"><ellipse cx="150" cy="112" rx="12" ry="17" fill="#6CC17C"/></g>
+            <g id="petals" class="grow"></g>
+            <circle id="fcenter" class="grow" cx="150" cy="112" r="14" fill="#F6C343"/>
+            <g id="drops"></g>
+            <path d="M104 262 H196 L185 318 H115Z" fill="#C8693F"/>
+            <rect x="97" y="252" width="106" height="16" rx="6" fill="#B35A33"/>
+            <ellipse cx="150" cy="255" rx="45" ry="4" fill="#6B4226"/>
+          </svg>
+          <div class="tube" title="المية"><b>💧</b><i id="water"></i></div>
+        </div>
+        <div>
+          <div class="repLabel" id="repLabel"></div>
+          <div class="repTxt" id="repTxt"></div>
+          <div class="counter" id="repCounter"></div>
+          <button class="btn green bigbtn" id="repBtn">🗣️ ردّدتها مع المعلمة</button>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+            <button class="btn ghost sm" id="repUndo">↩️ رجّع مرة</button>
+            <button class="btn ghost sm" id="repReset">🔄 ابدأ المستوى من الأول</button>
+          </div>
+          <div class="fb" id="repFb" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="garden" id="garden"></div>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="2">→ رجوع</button><button class="btn" data-go="4">الأنشطة التفاعلية ←</button></div>
+  </section>
+
+  <!-- 4 activities -->
+  <section data-title="الأنشطة" data-ic="puzzle">
+    <div class="card">
+      <div id="hubWrap">
+        <h2><i data-ic="puzzle"></i>الأنشطة التفاعلية</h2>
+        <p class="lead">اختار لعبة وابدأ! كل لعبة تخلّصها هيظهر عليها ✅</p>
+        <div class="hub" id="hub">
+          <button class="tile" data-a="tj"><span class="e"><i data-ic="target" data-s="56"></i></span>صياد الأحكام</button>
+          <button class="tile" data-a="ord"><span class="e"><i data-ic="puzzle" data-s="56"></i></span>رتّب الآيات</button>
+          <button class="tile" data-a="fill"><span class="e"><i data-ic="pencil" data-s="56"></i></span>كمّل الآية</button>
+          <button class="tile" data-a="match"><span class="e"><i data-ic="cards" data-s="56"></i></span>طابق الكلمة بمعناها</button>
+          <button class="tile" data-a="keys"><span class="e"><i data-ic="key" data-s="56"></i></span>مفاتيح النجاة</button>
+          <button class="tile" data-a="sort"><span class="e"><i data-ic="chart" data-s="56"></i></span>كسبان ولا خسران؟</button>
+          <button class="tile" data-a="tf"><span class="e"><i data-ic="check" data-s="56"></i></span>صح ولا غلط</button>
+          <button class="tile" data-a="mem"><span class="e"><i data-ic="bulb" data-s="56"></i></span>احفظ معايا</button>
+        </div>
+      </div>
+
+      <div class="act" data-a="tj">
+        <button class="btn ghost sm back">→ كل الأنشطة</button>
+        <h2><i data-ic="target"></i>صياد الأحكام</h2>
+        <p class="lead">اقرأ الحكم، وبعدين اصطاد كل الكلمات اللي فيها الحكم ده من السورة</p>
+        <div class="rules">
+          <div class="rule q"><h4>اللام القمرية</h4><p>اللام بتبان وبنقولها: الْـقمر</p></div>
+          <div class="rule s"><h4>اللام الشمسية</h4><p>اللام بتختفي والحرف اللي بعدها يتشدد: الشَّمس</p></div>
+          <div class="rule g"><h4>الغنة</h4><p>النون المشددة صوتها يطلع من الأنف حركتين</p></div>
+          <div class="rule i"><h4>الإخفاء</h4><p>النون الساكنة قبل حروف معينة تتخفي مع غنة</p></div>
+        </div>
+        <div class="task" id="tjTask"></div>
+        <p class="sub" id="tjSub"></p>
+        <div class="mushaf"><div class="ayat" id="ayatTj"></div></div>
+        <div class="fb" id="tjFb"></div>
+      </div>
+
+      <div class="act" data-a="ord">
+        <button class="btn ghost sm back">→ كل الأنشطة</button>
+        <h2><i data-ic="puzzle"></i>رتّب السورة</h2>
+        <p class="lead">اضغط على القطع بالترتيب الصح من أول السورة لآخرها</p>
+        <div class="slots" id="slots"></div>
+        <div class="pieces" id="pieces"></div>
+        <div class="fb" id="ordFb"></div>
+        <div style="text-align:center;margin-top:10px"><button class="btn ghost" id="ordReset">🔄 العب تاني</button></div>
+      </div>
+
+      <div class="act" data-a="fill">
+        <button class="btn ghost sm back">→ كل الأنشطة</button>
+        <h2><i data-ic="pencil"></i>كمّل الآية</h2>
+        <p class="lead">اختار الكلمة الصح اللي تكمّل الآية</p>
+        <div class="progress"><i id="fillProg"></i></div>
+        <div class="fillq" id="fillQ"></div>
+        <div class="opts" id="fillOpts"></div>
+        <div class="fb" id="fillFb"></div>
+      </div>
+
+      <div class="act" data-a="match">
+        <button class="btn ghost sm back">→ كل الأنشطة</button>
+        <h2><i data-ic="cards"></i>طابق الكلمة بمعناها</h2>
+        <p class="lead">اقلب كارتين: لو الكلمة ومعناها شبه بعض، هيفضلوا مفتوحين!</p>
+        <div class="mgrid" id="mgrid"></div>
+        <div class="fb" id="matchFb"></div>
+        <div style="text-align:center;margin-top:10px"><button class="btn ghost" id="matchReset">🔄 العب تاني</button></div>
+      </div>
+
+      <div class="act" data-a="keys">
+        <button class="btn ghost sm back">→ كل الأنشطة</button>
+        <h2><i data-ic="key"></i>المفاتيح الأربعة</h2>
+        <p class="lead">اقرأ الموقف واختار الصفة اللي فيه من صفات الناجين!</p>
+        <div class="progress"><i id="keyProg"></i></div>
+        <div class="scene" id="scene"></div>
+        <div class="keys">
+          <button class="key k1" data-k="0"><span class="e"><i data-ic="heart" data-s="46"></i></span>آمنوا</button>
+          <button class="key k2" data-k="1"><span class="e"><i data-ic="gift" data-s="46"></i></span>عملوا الصالحات</button>
+          <button class="key k3" data-k="2"><span class="e"><i data-ic="speech" data-s="46"></i></span>تواصوا بالحق</button>
+          <button class="key k4" data-k="3"><span class="e"><i data-ic="seedling" data-s="46"></i></span>تواصوا بالصبر</button>
+        </div>
+        <div class="fb" id="keyFb"></div>
+      </div>
+
+      <div class="act" data-a="sort">
+        <button class="btn ghost sm back">→ كل الأنشطة</button>
+        <h2><i data-ic="chart"></i>كسبان ولا خسران؟</h2>
+        <p class="lead">السورة قسمت الناس: كسبانين وخسرانين. الموقف ده كسب ولا خسارة؟</p>
+        <div class="progress"><i id="sortProg"></i></div>
+        <div class="scene" id="sortScene"></div>
+        <div class="two"><button class="btn green" id="sortWin">📈 كسبان</button><button class="btn" style="background:var(--bad)" id="sortLose">📉 خسران</button></div>
+        <div class="fb" id="sortFb"></div>
+      </div>
+
+      <div class="act" data-a="tf">
+        <button class="btn ghost sm back">→ كل الأنشطة</button>
+        <h2><i data-ic="check"></i>صح ولا غلط؟</h2>
+        <div class="progress"><i id="tfProg"></i></div>
+        <div class="scene" id="tfScene"></div>
+        <div class="two"><button class="btn green" id="tfT">✔️ صح</button><button class="btn" style="background:var(--bad)" id="tfF">❌ غلط</button></div>
+        <div class="fb" id="tfFb"></div>
+      </div>
+
+      <div class="act" data-a="mem">
+        <button class="btn ghost sm back">→ كل الأنشطة</button>
+        <h2><i data-ic="bulb"></i>احفظ معايا خطوة بخطوة</h2>
+        <p class="lead">اختار مستوى.. الكلمات هتختفي وأنت تكمّلها من حفظك. اضغط على أي كلمة مخفية عشان تشوفها.</p>
+        <div class="levels" id="memLevels">
+          <button class="chip on" data-l="0">👀 كاملة</button>
+          <button class="chip" data-l="1">🙈 مستوى 1</button>
+          <button class="chip" data-l="2">🙈🙈 مستوى 2</button>
+          <button class="chip" data-l="3">🏆 من الذاكرة</button>
+        </div>
+        <div class="mushaf mem"><div class="ayat" id="ayatMem"></div></div>
+        <div class="tip">💡 <b>سر الحفاظ:</b> اقرأ كل آية 5 مرات وأنت باصص، وبعدين 3 مرات وأنت مغمض عينك، وبعدين اربطها باللي قبلها.</div>
+        <div style="text-align:center;margin-top:14px"><button class="btn gold" id="memDone">✅ سمّعتها كاملة من غير ما أبص!</button></div>
+      </div>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="3">→ رجوع</button><button class="btn" data-go="5">المسابقة ←</button></div>
+  </section>
+
+  <!-- 5 quiz -->
+  <section data-title="المسابقة" data-ic="trophy">
+    <div class="card">
+      <h2><i data-ic="trophy"></i>مسابقة البطل</h2>
+      <div class="progress"><i id="qProg"></i></div>
+      <div class="q" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="4">→ رجوع</button><button class="btn" data-go="6">الواجب ←</button></div>
+  </section>
+
+  <!-- 6 practical / homework -->
+  <section data-title="الواجب: في حياتي" data-ic="home">
+    <div class="card">
+      <h2><i data-ic="home"></i>واجبي: السورة في حياتي</h2>
+      <p class="lead">خلّصت الحفظ والتفسير والأنشطة.. دلوقتي جه دور الواجب! السورة دي مش للحفظ بس، دي خطة نمشي عليها كل يوم. طبّق اللي اتعلمته في البيت، وفرّج المعلمة في الحصة الجاية 👩‍🏫</p>
+      <div class="apply">
+        <div class="ap"><div class="e"><i data-ic="hourglass" data-s="52"></i></div><h4>وقتي كنز</h4><ul><li>اعمل جدول بسيط ليومك.</li><li>ركّز في الحصة والمذاكرة.</li><li>العب وانبسط، بس ما تنساش الصلاة.</li></ul></div>
+        <div class="ap"><div class="e"><i data-ic="heart" data-s="52"></i></div><h4>إيماني في قلبي</h4><ul><li>افتكر إن ربنا شايفك في كل مكان.</li><li>قول أذكار الصباح والمساء.</li><li>اتعلّم حاجة جديدة عن دينك كل يوم.</li></ul></div>
+        <div class="ap"><div class="e"><i data-ic="gift" data-s="52"></i></div><h4>أعمل الخير</h4><ul><li>صلّي في وقتها.</li><li>ساعد ماما وبابا في البيت.</li><li>اصدق في كلامك دايمًا.</li></ul></div>
+        <div class="ap"><div class="e"><i data-ic="speech" data-s="52"></i></div><h4>أنصح بلطف</h4><ul><li>انصح صاحبك بينك وبينه.</li><li>بكلمة حلوة وابتسامة.</li><li>ابدأ بنفسك الأول.</li></ul></div>
+        <div class="ap"><div class="e"><i data-ic="seedling" data-s="52"></i></div><h4>أصبر وأشجّع</h4><ul><li>لما تتضايق خد نفس وقول: يا رب.</li><li>شجّع صاحبك لما يزهق.</li><li>كمّل حتى لو الحاجة صعبة.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><i data-ic="calendar" data-s="38"></i>أنشطة الواجب</h3>
+      <p class="lead">اعمل الأنشطة دي في البيت طول الأسبوع. تقدّمك بيتحفظ على الجهاز، فارجع كمّل كل يوم.</p>
+      <div class="ptabs" id="ptabs">
+        <button class="chip on" data-p="week"><i data-ic="calendar" data-s="24"></i> تحدي الأسبوع</button>
+        <button class="chip" data-p="plan"><i data-ic="clock" data-s="24"></i> ساعة يومي</button>
+        <button class="chip" data-p="advice"><i data-ic="envelope" data-s="24"></i> بطاقة نصيحة</button>
+        <button class="chip" data-p="jar"><i data-ic="jar" data-s="24"></i> برطمان الصبر</button>
+        <button class="chip" data-p="tree"><i data-ic="tree" data-s="24"></i> شجرة الخير</button>
+      </div>
+
+      <div class="ppanel show" data-p="week">
+        <p class="sub">كل يوم علّم على الحاجات اللي عملتها. ممكن ماما أو المعلمة تتابع معاك 👀</p>
+        <div class="weekwrap"><div class="week" id="week"></div></div>
+        <div class="progress" style="margin-top:12px"><i id="weekProg"></i></div>
+        <div class="badge" id="weekBadge"></div>
+        <div style="text-align:center"><button class="btn ghost sm" id="weekReset">🔄 أسبوع جديد</button></div>
+      </div>
+
+      <div class="ppanel" data-p="plan">
+        <p class="sub">ربنا أقسم بالوقت عشان هو غالي. حرّك الأرقام وشوف يومك الـ24 ساعة رايحين فين ⏳</p>
+        <div class="plan" id="plan"></div>
+        <div class="stack" id="stack"></div>
+        <div class="pfb" id="planFb"></div>
+      </div>
+
+      <div class="ppanel" data-p="advice">
+        <p class="sub">«وتواصوا بالحق وتواصوا بالصبر».. اعمل بطاقة لصاحبك وخد لها سكرين شوت وابعتها له 📸</p>
+        <div class="row"><input id="advName" placeholder="اسم صاحبك / صاحبتك"><input id="advFrom" placeholder="اسمك"></div>
+        <div class="row" id="advMsgs"></div>
+        <div class="row" id="advCols"></div>
+        <div class="acard" id="advCard"></div>
+      </div>
+
+      <div class="ppanel" data-p="jar">
+        <p class="sub">كل ما تصبر على حاجة، حط كورة في البرطمان. اختار نوع الصبر:</p>
+        <div class="row">
+          <button class="btn sm" style="background:#2E9E5B" data-j="0">🕌 صبرت على طاعة</button>
+          <button class="btn sm" style="background:#C9506B" data-j="1">🚫 صبرت عن غلط</button>
+          <button class="btn sm" style="background:#3A7BC8" data-j="2">💪 صبرت على حاجة صعبة</button>
+        </div>
+        <div class="jar" id="jar"></div>
+        <div class="legend2" id="jarCount"></div>
+        <div class="badge" id="jarBadge"></div>
+        <div style="text-align:center"><button class="btn ghost sm" id="jarReset">🔄 فضّي البرطمان</button></div>
+      </div>
+
+      <div class="ppanel" data-p="tree">
+        <p class="sub">كل عمل صالح بتعمله = ثمرة جديدة على شجرتك 🍎</p>
+        <div class="row"><input id="deedIn" placeholder="مثلاً: ساعدت تيتة" maxlength="40"><button class="btn green sm" id="deedAdd">➕ ضيف الثمرة</button></div>
+        <svg id="tree" viewBox="0 0 380 320" aria-hidden="true">
+          <rect width="380" height="320" rx="22" fill="#F2F8EC"/>
+          <path d="M175 300 C178 250 170 220 160 190 L180 186 C186 210 192 232 205 300Z" fill="#8B5A2B"/>
+          <path d="M178 230 C160 215 140 212 120 200" stroke="#8B5A2B" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M186 214 C205 200 225 196 248 186" stroke="#8B5A2B" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <ellipse cx="190" cy="125" rx="150" ry="95" fill="#5DB36E"/>
+          <ellipse cx="120" cy="150" rx="70" ry="50" fill="#4FA862"/>
+          <ellipse cx="262" cy="150" rx="70" ry="50" fill="#4FA862"/>
+          <ellipse cx="190" cy="85" rx="90" ry="55" fill="#6CC17C"/>
+          <g id="fruits"></g>
+          <path d="M0 300 H380 V320 H0Z" fill="#9BCB7C"/>
+        </svg>
+        <div class="deeds" id="deeds"></div>
+        <div style="text-align:center;margin-top:10px"><button class="btn ghost sm" id="deedReset">🔄 شجرة جديدة</button></div>
+      </div>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="5">→ رجوع</button><button class="btn" data-go="7">الشهادة ←</button></div>
+  </section>
+
+  <!-- 7 certificate -->
+  <section data-title="الشهادة" data-ic="star">
+    <div class="card">
+      <h2><i data-ic="star"></i>مبروك يا بطل!</h2>
+      <p class="lead">اكتب اسمك عشان تطلع شهادتك</p>
+      <div class="namebox"><input id="nm" placeholder="اسم البطل / البطلة"><button class="btn gold" id="mk">اعرض الشهادة ✨</button></div>
+      <div class="cert" id="cert">
+        <img class="clogo" src="logo.png" alt="شعار أكاديمية بيان" onerror="this.style.display='none'">
+        <div class="t1">أكاديمية بيان لتحفيظ القرآن الكريم</div>
+        <div class="t2">شهادة إتمام</div>
+        <div class="t3">نشهد بأن البطل/البطلة</div>
+        <div class="nm" id="certName">.........</div>
+        <div class="t3">أتمّ رحلة <b>سورة العصر</b> بنجاح: حفظها، وعرف تفسيرها، واتعلم يطبّقها في حياته</div>
+        <div class="big-stars" id="certStars"></div>
+        <div class="sign"><span id="certDate"></span><span>المعلم/ة: ................</span></div>
+        <div class="reg">أكاديمية بيان • للتسجيل واتساب: <span>01559441925</span> • فيسبوك: Bayan academy</div>
+      </div>
+      <p class="sub" style="margin-top:12px">📸 خد سكرين شوت للشهادة وابعتها لماما وبابا!</p>
+    </div>
+    <div class="next"><button class="btn ghost" data-go="6">→ رجوع</button><button class="btn ghost" data-go="0">🔁 من الأول</button></div>
+  </section>
+
+  <footer>
+    جميع الحقوق محفوظة © أكاديمية بيان لتحفيظ القرآن الكريم<br>
+    للتسجيل والاستفسار واتساب: <a href="https://wa.me/201559441925" target="_blank" rel="noopener" dir="ltr">01559441925</a>
+    • <a href="https://www.facebook.com/bayanacademyy" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   بيانات السورة (دي الحاجات اللي بتتغير من سورة للتانية)
+   ========================================================= */
+const AYAT = ["وَالْعَصْرِ","إِنَّ الْإِنسَانَ لَفِي خُسْرٍ","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"];
+const ARNUM = ["","١","٢","٣"];
+const WORDS = [
+  {a:1,t:"وَالْعَصْرِ",tj:["qamari"],m:"ربنا بيُقسم (بيحلف) بالعصر، يعني الزمن والوقت: الليل والنهار.",e:"⏳"},
+  {a:2,t:"إِنَّ",tj:["ghunna"],m:"كلمة تأكيد، يعني: أكيد أكيد!",e:"❗"},
+  {a:2,t:"الْإِنسَانَ",tj:["qamari","ikhfa"],m:"الإنسان، يعني كل بني آدم.",e:"🧑‍🤝‍🧑"},
+  {a:2,t:"لَفِي",tj:[],m:"لَـ = تأكيد تاني، وفِي = جوّا. يعني غرقان جوّا..",e:"🌊"},
+  {a:2,t:"خُسْرٍ",tj:[],m:"خسارة ونقصان. والخسران عكس الكسبان.",e:"📉"},
+  {a:3,t:"إِلَّا",tj:[],m:"ما عدا.. يعني فيه ناس هتنجو من الخسارة! مين هم؟ كمّل 👇",e:"✋"},
+  {a:3,t:"الَّذِينَ",tj:["shamsi"],m:"اللي.. (الناس اللي)",e:"👥"},
+  {a:3,t:"آمَنُوا",tj:[],m:"الصفة الأولى: صدّقوا بقلوبهم بالله وبكل اللي ربنا أمرنا نؤمن بيه.",e:"❤️"},
+  {a:3,t:"وَعَمِلُوا",tj:[],m:"وعملوا..",e:"💪"},
+  {a:3,t:"الصَّالِحَاتِ",tj:["shamsi"],m:"الصفة التانية: الأعمال الطيبة كلها، زي الصلاة وبر الوالدين والصدق.",e:"🤲"},
+  {a:3,t:"وَتَوَاصَوْا",tj:[],m:"ووصّوا بعض، يعني كل واحد ينصح التاني ويشجعه.",e:"🤝"},
+  {a:3,t:"بِالْحَقِّ",tj:["qamari"],m:"الصفة التالتة: بالحق، يعني بالإيمان والعمل الصالح.",e:"🗣️"},
+  {a:3,t:"وَتَوَاصَوْا",tj:[],m:"ووصّوا بعض كمان..",e:"🤝"},
+  {a:3,t:"بِالصَّبْرِ",tj:["shamsi"],m:"الصفة الرابعة: بالصبر، على الطاعة، وعن المعصية، وعلى الحاجات الصعبة.",e:"🌱"},
+];
+
+/* ---------- أيقونات 3D (مرسومة بالكود) ---------- */
+const ICONS={
+mosque:`<rect x="12" y="30" width="40" height="26" rx="4" fill="url(#c-cream)"/><path d="M16 31 C16 17 26 12 32 8 C38 12 48 17 48 31Z" fill="url(#c-teal)"/><rect x="50" y="18" width="8" height="38" rx="3" fill="url(#c-cream)"/><path d="M49 19 L54 9 L59 19Z" fill="url(#c-teal)"/><rect x="6" y="18" width="8" height="38" rx="3" fill="url(#c-cream)"/><path d="M5 19 L10 9 L15 19Z" fill="url(#c-teal)"/><path d="M27 56 V46 a5 5 0 0 1 10 0 V56Z" fill="url(#c-gold)"/><path d="M32 1 a3.5 3.5 0 1 0 2.5 6 a2.8 2.8 0 1 1 -2.5 -6z" fill="url(#c-gold)"/><ellipse cx="25" cy="20" rx="3" ry="6" fill="#fff" opacity=".5"/>`,
+quran:`<path d="M14 58 L50 42 M14 42 L50 58" stroke="url(#c-brown)" stroke-width="6" stroke-linecap="round"/><path d="M32 22 C24 16 14 16 8 19 V46 C14 43 24 43 32 49Z" fill="url(#c-green)"/><path d="M32 22 C40 16 50 16 56 19 V46 C50 43 40 43 32 49Z" fill="url(#c-green)"/><path d="M32 24 C25 19 17 19 11 21 V43 C17 41 25 41 32 46Z" fill="url(#c-cream)"/><path d="M32 24 C39 19 47 19 53 21 V43 C47 41 39 41 32 46Z" fill="url(#c-cream)"/><path d="M32 24 V46" stroke="#C9A86A" stroke-width="1.5"/><g stroke="#D9C49A" stroke-width="1.8" stroke-linecap="round"><path d="M15 27 H28 M15 32 H28 M15 37 H26 M36 27 H49 M36 32 H49 M38 37 H49"/></g><circle cx="32" cy="12" r="4" fill="url(#c-gold)"/>`,
+crescent:`<path d="M38 8 A24 24 0 1 0 56 44 A19 19 0 1 1 38 8Z" fill="url(#c-gold)"/><path d="M50 12 l2.5 5 5.5 .8 -4 3.9 .9 5.5 -4.9 -2.6 -4.9 2.6 .9 -5.5 -4 -3.9 5.5 -.8Z" fill="url(#c-gold)"/><ellipse cx="18" cy="28" rx="3" ry="8" fill="#fff" opacity=".55" transform="rotate(20 18 28)"/>`,
+lantern:`<circle cx="32" cy="6" r="3.5" fill="none" stroke="#C98A12" stroke-width="2.5"/><path d="M21 18 L32 9 L43 18Z" fill="url(#c-gold)"/><rect x="19" y="17" width="26" height="5" rx="2" fill="url(#c-gold)"/><path d="M21 22 H43 L47 39 L40 52 H24 L17 39Z" fill="url(#c-orange)"/><path d="M27 24 H37 L40 39 L35 49 H29 L24 39Z" fill="#FFE7A3" opacity=".9"/><rect x="22" y="51" width="20" height="5" rx="2" fill="url(#c-gold)"/><path d="M28 56 L32 63 L36 56Z" fill="url(#c-gold)"/>`,
+hourglass:`<rect x="14" y="6" width="36" height="7" rx="3" fill="url(#c-brown)"/><rect x="14" y="51" width="36" height="7" rx="3" fill="url(#c-brown)"/><path d="M18 13 H46 C46 24 36 28 34 32 C36 36 46 40 46 51 H18 C18 40 28 36 30 32 C28 28 18 24 18 13Z" fill="url(#c-glass)"/><path d="M23 18 H41 C40 24 34 27 32 30 C30 27 24 24 23 18Z" fill="url(#c-gold)"/><path d="M21 49 C22 42 28 40 32 38 C36 40 42 42 43 49Z" fill="url(#c-gold)"/><path d="M32 30 V38" stroke="#F5B82E" stroke-width="2" stroke-dasharray="2 2"/><ellipse cx="23" cy="40" rx="1.8" ry="5" fill="#fff" opacity=".7"/>`,
+heart:`<path d="M32 56 C10 42 4 28 10 18 C16 9 28 10 32 20 C36 10 48 9 54 18 C60 28 54 42 32 56Z" fill="url(#c-red)"/><ellipse cx="19" cy="23" rx="4.5" ry="7" fill="#fff" opacity=".55" transform="rotate(-30 19 23)"/>`,
+gift:`<rect x="10" y="26" width="44" height="30" rx="5" fill="url(#c-orange)"/><rect x="7" y="18" width="50" height="12" rx="4" fill="url(#c-pink)"/><rect x="28" y="18" width="8" height="38" fill="url(#c-gold)"/><path d="M32 18 C24 6 12 10 18 16 C21 19 28 18 32 18Z" fill="url(#c-pink)"/><path d="M32 18 C40 6 52 10 46 16 C43 19 36 18 32 18Z" fill="url(#c-pink)"/><ellipse cx="17" cy="38" rx="3" ry="7" fill="#fff" opacity=".45"/>`,
+speech:`<path d="M10 8 H54 a6 6 0 0 1 6 6 V38 a6 6 0 0 1 -6 6 H30 L16 57 V44 H10 a6 6 0 0 1 -6 -6 V14 a6 6 0 0 1 6 -6Z" fill="url(#c-blue)"/><circle cx="20" cy="26" r="4.5" fill="#fff"/><circle cx="32" cy="26" r="4.5" fill="#fff"/><circle cx="44" cy="26" r="4.5" fill="#fff"/><ellipse cx="17" cy="14" rx="7" ry="2.5" fill="#fff" opacity=".5"/>`,
+seedling:`<path d="M8 58 C12 45 52 45 56 58Z" fill="url(#c-brown)"/><path d="M32 50 C32 40 31 34 32 26" stroke="#2E8B4E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M32 31 C20 33 9 25 9 12 C23 12 32 19 32 31Z" fill="url(#c-green)"/><path d="M32 27 C41 27 55 20 55 6 C41 6 32 14 32 27Z" fill="url(#c-green)"/><ellipse cx="17" cy="18" rx="2.5" ry="5" fill="#fff" opacity=".5" transform="rotate(-40 17 18)"/>`,
+trophy:`<path d="M18 13 H9 C8 24 14 28 20 29" stroke="#E5A21B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M46 13 H55 C56 24 50 28 44 29" stroke="#E5A21B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 8 H46 V22 C46 34 40 40 32 40 C24 40 18 34 18 22Z" fill="url(#c-gold)"/><rect x="28" y="38" width="8" height="10" fill="url(#c-gold)"/><rect x="18" y="47" width="28" height="11" rx="3" fill="url(#c-brown)"/><ellipse cx="24" cy="19" rx="3" ry="7" fill="#fff" opacity=".55"/><path d="M33 14 l2 4 4.4 .6 -3.2 3.1 .8 4.4 -4 -2.1 -4 2.1 .8 -4.4 -3.2 -3.1 4.4 -.6Z" fill="#fff" opacity=".85"/>`,
+star:`<path d="M32 4 L40 22 L60 24 L45 37 L49 57 L32 47 L15 57 L19 37 L4 24 L24 22Z" fill="url(#c-gold)" stroke="#E5A21B" stroke-width="2" stroke-linejoin="round"/><ellipse cx="25" cy="27" rx="3.5" ry="7" fill="#fff" opacity=".5" transform="rotate(-20 25 27)"/>`,
+target:`<circle cx="30" cy="34" r="24" fill="url(#c-red)"/><circle cx="30" cy="34" r="17" fill="url(#c-cream)"/><circle cx="30" cy="34" r="10" fill="url(#c-red)"/><circle cx="30" cy="34" r="4" fill="url(#c-cream)"/><path d="M30 34 L52 12" stroke="url(#c-brown)" stroke-width="4" stroke-linecap="round"/><path d="M49 5 L60 3 L58 14 L53 16 L47 10Z" fill="url(#c-blue)"/>`,
+puzzle:`<path d="M10 18 H24 a6 6 0 1 1 12 0 H50 V32 a6 6 0 1 1 0 12 V56 H10 V44 a6 6 0 1 0 0 -12Z" fill="url(#c-purple)"/><ellipse cx="18" cy="28" rx="3" ry="6" fill="#fff" opacity=".5"/>`,
+cards:`<rect x="8" y="14" width="28" height="38" rx="5" fill="url(#c-pink)" transform="rotate(-12 22 33)"/><g transform="rotate(10 42 31)"><rect x="28" y="12" width="28" height="38" rx="5" fill="url(#c-blue)"/><text x="42" y="40" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="22" fill="#fff">؟</text></g>`,
+pencil:`<g transform="rotate(45 32 32)"><rect x="24" y="2" width="16" height="42" rx="3" fill="url(#c-orange)"/><rect x="24" y="2" width="16" height="8" rx="3" fill="url(#c-pink)"/><path d="M24 44 H40 L32 61Z" fill="url(#c-cream)"/><path d="M29.6 55.5 H34.4 L32 61Z" fill="#444"/><rect x="27" y="10" width="3" height="34" fill="#fff" opacity=".4"/></g>`,
+check:`<circle cx="32" cy="32" r="27" fill="url(#c-green)"/><path d="M19 33 L28 42 L45 22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="21" cy="17" rx="7" ry="3.5" fill="#fff" opacity=".45" transform="rotate(-30 21 17)"/>`,
+bulb:`<path d="M32 4 C18 4 10 14 10 25 C10 34 16 39 20 44 V48 H44 V44 C48 39 54 34 54 25 C54 14 46 4 32 4Z" fill="url(#c-gold)"/><rect x="21" y="48" width="22" height="9" rx="3" fill="url(#c-gray)"/><rect x="26" y="56" width="12" height="5" rx="2" fill="url(#c-gray)"/><ellipse cx="22" cy="20" rx="4" ry="8" fill="#fff" opacity=".6" transform="rotate(20 22 20)"/>`,
+chart:`<rect x="8" y="38" width="12" height="20" rx="3" fill="url(#c-blue)"/><rect x="26" y="28" width="12" height="30" rx="3" fill="url(#c-purple)"/><rect x="44" y="18" width="12" height="40" rx="3" fill="url(#c-green)"/><path d="M8 28 L22 17 L32 22 L52 5" stroke="#F28C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 4 H53 V14" stroke="#F28C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+key:`<circle cx="20" cy="22" r="12" fill="none" stroke="url(#c-gold)" stroke-width="8"/><path d="M29 31 L55 57" stroke="url(#c-gold)" stroke-width="8" stroke-linecap="round"/><path d="M44 46 L51 39 M50 52 L57 45" stroke="#E5A21B" stroke-width="6" stroke-linecap="round"/>`,
+home:`<path d="M12 30 V54 a3 3 0 0 0 3 3 H49 a3 3 0 0 0 3 -3 V30" fill="url(#c-cream)"/><path d="M3 32 L32 7 L61 32 L55 37 L32 17 L9 37Z" fill="url(#c-red)"/><rect x="26" y="38" width="12" height="19" rx="2" fill="url(#c-orange)"/><rect x="42" y="38" width="8" height="8" rx="1.5" fill="url(#c-blue)"/><rect x="15" y="38" width="8" height="8" rx="1.5" fill="url(#c-blue)"/>`,
+flower:`<path d="M32 40 V61" stroke="#2E8B4E" stroke-width="4"/><path d="M32 54 C24 54 17 48 17 41 C26 41 32 47 32 54Z" fill="url(#c-green)"/><g fill="url(#c-pink)"><circle cx="32" cy="12" r="9"/><circle cx="43" cy="20" r="9"/><circle cx="39" cy="33" r="9"/><circle cx="25" cy="33" r="9"/><circle cx="21" cy="20" r="9"/></g><circle cx="32" cy="24" r="7" fill="url(#c-gold)"/>`,
+clock:`<rect x="27" y="3" width="10" height="7" rx="2" fill="url(#c-blue)"/><circle cx="32" cy="35" r="25" fill="url(#c-blue)"/><circle cx="32" cy="35" r="19" fill="url(#c-cream)"/><path d="M32 35 V22 M32 35 L42 40" stroke="#24578F" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="35" r="3" fill="#24578F"/>`,
+jar:`<rect x="19" y="5" width="26" height="9" rx="3" fill="url(#c-brown)"/><path d="M18 15 H46 C52 22 55 30 55 40 C55 52 46 59 32 59 C18 59 9 52 9 40 C9 30 12 22 18 15Z" fill="url(#c-glass)"/><circle cx="23" cy="49" r="6" fill="url(#c-green)"/><circle cx="37" cy="50" r="6" fill="url(#c-red)"/><circle cx="30" cy="39" r="6" fill="url(#c-blue)"/><circle cx="44" cy="40" r="5" fill="url(#c-gold)"/><ellipse cx="16" cy="32" rx="2.5" ry="8" fill="#fff" opacity=".7"/>`,
+tree:`<path d="M28 61 L30 38 H34 L36 61Z" fill="url(#c-brown)"/><circle cx="32" cy="23" r="18" fill="url(#c-green)"/><circle cx="17" cy="34" r="12" fill="url(#c-green)"/><circle cx="47" cy="34" r="12" fill="url(#c-green)"/><g fill="url(#c-red)"><circle cx="24" cy="20" r="4"/><circle cx="40" cy="16" r="4"/><circle cx="45" cy="36" r="4"/><circle cx="19" cy="38" r="4"/><circle cx="32" cy="30" r="4"/></g>`,
+envelope:`<rect x="5" y="13" width="54" height="40" rx="6" fill="url(#c-pink)"/><path d="M8 17 L32 36 L56 17" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M32 52 C23 46 21 41 24 38 C26 36 30 37 32 40 C34 37 38 36 40 38 C43 41 41 46 32 52Z" fill="url(#c-red)"/>`,
+calendar:`<rect x="7" y="11" width="50" height="48" rx="7" fill="url(#c-cream)"/><path d="M7 18 a7 7 0 0 1 7 -7 H50 a7 7 0 0 1 7 7 V25 H7Z" fill="url(#c-red)"/><rect x="17" y="4" width="6" height="13" rx="3" fill="url(#c-gray)"/><rect x="41" y="4" width="6" height="13" rx="3" fill="url(#c-gray)"/><path d="M15 39 L20 44 L28 34 M35 39 L40 44 L48 34" stroke="#2E9E5B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+frame:`<rect x="5" y="9" width="54" height="46" rx="7" fill="url(#c-gold)"/><rect x="11" y="15" width="42" height="34" rx="3" fill="#BEE6F7"/><path d="M11 49 L25 33 L35 43 L42 36 L53 49Z" fill="url(#c-green)"/><circle cx="43" cy="24" r="4.5" fill="#FFD34D"/>`
+};
+function ic(n,s=40){return `<svg class="i3d" viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true"><g filter="url(#c-sh)">${ICONS[n]||""}</g></svg>`}
+function svgIc(n,x,y,s){return `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 64 64"><g filter="url(#c-sh)">${ICONS[n]}</g></svg>`}
+
+/* ---------- الصور (رسومات مرسومة بالكود) ---------- */
+const IMG = {
+time:`<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g-time" x1="0" x2="1"><stop offset="0" stop-color="#BFE3F7"/><stop offset=".47" stop-color="#FFD9A0"/><stop offset=".53" stop-color="#3B4A7A"/><stop offset="1" stop-color="#1E2850"/></linearGradient></defs>
+<rect width="320" height="220" rx="20" fill="url(#g-time)"/>
+<circle cx="70" cy="62" r="24" fill="#FFC93C"/>
+<g stroke="#FFC93C" stroke-width="4" stroke-linecap="round"><line x1="70" y1="26" x2="70" y2="32"/><line x1="70" y1="92" x2="70" y2="98"/><line x1="34" y1="62" x2="40" y2="62"/><line x1="100" y1="62" x2="106" y2="62"/><line x1="45" y1="37" x2="49" y2="41"/><line x1="95" y1="37" x2="91" y2="41"/><line x1="45" y1="87" x2="49" y2="83"/><line x1="95" y1="87" x2="91" y2="83"/></g>
+<path d="M262 40a26 26 0 1 0 20 44a22 22 0 1 1-20-44z" fill="#F6F1DC"/>
+<g fill="#fff"><circle cx="212" cy="40" r="2"/><circle cx="236" cy="96" r="1.6"/><circle cx="296" cy="112" r="2"/><circle cx="204" cy="118" r="1.4"/><circle cx="300" cy="30" r="1.5"/></g>
+<g fill="#33498A"><rect x="226" y="146" width="50" height="26"/><path d="M230 147 Q251 118 272 147Z"/><rect x="282" y="126" width="8" height="46"/><path d="M281 127 L286 116 L291 127Z"/><path d="M251 112 a3 3 0 1 0 2 5 a2.4 2.4 0 1 1 -2 -5z" fill="#F6F1DC"/></g>
+<path d="M0 176 Q80 158 160 170 T320 168 V220 H0Z" fill="#7DBA6A"/>
+<g transform="translate(160 112)"><rect x="-30" y="-58" width="60" height="9" rx="3" fill="#8A5F12"/><rect x="-30" y="49" width="60" height="9" rx="3" fill="#8A5F12"/>
+<path d="M-22-49 L22-49 L4 0 L22 49 L-22 49 L-4 0Z" fill="#ffffffd9" stroke="#8A5F12" stroke-width="3"/>
+<path d="M-15-38 L15-38 L2-5 L-2-5Z" fill="#E9B949"/><path d="M-18 47 L18 47 L0 25Z" fill="#E9B949"/>
+<line x1="0" y1="-3" x2="0" y2="26" stroke="#E9B949" stroke-width="2.5" stroke-dasharray="3 3"><animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1s" repeatCount="indefinite"/></line></g>
+<text x="70" y="140" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="17" fill="#8A5F12">النهار</text>
+<text x="262" y="140" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="17" fill="#fff">الليل</text>
+<text x="160" y="205" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="15" fill="#1E3A20">العصر = الزمن اللي بنعيش فيه</text></svg>`,
+loss:`<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="220" rx="20" fill="#FFF3E0"/>
+<text x="160" y="32" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="16" fill="#8A3B12">كل يوم بيعدّي من عمرنا..</text>
+<g transform="translate(92 118)"><rect x="-36" y="-66" width="72" height="10" rx="3" fill="#8A5F12"/><rect x="-36" y="56" width="72" height="10" rx="3" fill="#8A5F12"/>
+<path d="M-27-56 L27-56 L5 0 L27 56 L-27 56 L-5 0Z" fill="#fff" stroke="#8A5F12" stroke-width="3"/>
+<path d="M-6-14 L6-14 L2-3 L-2-3Z" fill="#E9B949"/><path d="M-24 54 L24 54 L14 30 L-14 30Z" fill="#E9B949"/>
+<line x1="0" y1="-2" x2="0" y2="30" stroke="#E9B949" stroke-width="2.5" stroke-dasharray="3 3"><animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1s" repeatCount="indefinite"/></line></g>
+${svgIc("calendar",186,112,80)}
+<g><rect x="236" y="70" width="26" height="24" rx="4" fill="#fff" stroke="#EF4F63" stroke-width="2"/><rect x="236" y="70" width="26" height="7" rx="3" fill="#EF4F63"/><animateTransform attributeName="transform" type="translate" values="0 40;10 -30" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.6s" repeatCount="indefinite"/></g>
+<g><rect x="200" y="60" width="22" height="20" rx="4" fill="#fff" stroke="#EF4F63" stroke-width="2"/><rect x="200" y="60" width="22" height="6" rx="3" fill="#EF4F63"/><animateTransform attributeName="transform" type="translate" values="0 50;-12 -20" dur="3.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="3.1s" repeatCount="indefinite"/></g>
+<text x="226" y="58" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="13" fill="#8A3B12">الأيام بتعدّي</text>
+<text x="160" y="209" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="14" fill="#C0392B">لو ما استغليناهوش في الخير.. نخسر 📉</text></svg>`,
+iman:`<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g-iman" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#3F5BA9"/><stop offset="1" stop-color="#16204A"/></radialGradient><radialGradient id="g-glow"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient></defs>
+<rect width="320" height="220" rx="20" fill="url(#g-iman)"/>
+<g fill="#fff"><circle cx="40" cy="40" r="2"/><circle cx="80" cy="170" r="1.5"/><circle cx="270" cy="50" r="2"/><circle cx="292" cy="160" r="1.6"/><circle cx="240" cy="190" r="1.3"/><circle cx="60" cy="110" r="1.4"/><circle cx="120" cy="28" r="1.5"/><circle cx="210" cy="22" r="1.8"/></g>
+<path d="M286 26a14 14 0 1 0 10 24a12 12 0 1 1-10-24z" fill="#F6F1DC"/>
+<circle cx="160" cy="105" r="85" fill="url(#g-glow)"><animate attributeName="r" values="75;92;75" dur="3s" repeatCount="indefinite"/></circle>
+<path d="M160 160 C98 120 104 66 134 64 C150 63 158 76 160 84 C162 76 170 63 186 64 C216 66 222 120 160 160Z" fill="#E8546B"/>
+<path d="M132 82 C126 90 128 102 134 108" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+<path d="M0 220 V186 H30 V170 l5 -10 5 10 V186 H60 Q80 150 100 186 H220 Q240 150 260 186 H280 V170 l5 -10 5 10 V186 H320 V220Z" fill="#0E1638"/>
+<text x="160" y="206" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="16" fill="#FFE7A3">قلب مصدّق بالله ❤️</text></svg>`,
+amal:`<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="220" rx="20" fill="#EAF6EE"/>
+<rect x="28" y="108" width="80" height="62" fill="#fff" stroke="#24578F" stroke-width="3"/><path d="M38 108 Q68 56 98 108Z" fill="#3A72AE"/><circle cx="68" cy="66" r="4" fill="#D4A23A"/>
+<rect x="110" y="78" width="14" height="92" fill="#fff" stroke="#24578F" stroke-width="3"/><path d="M108 78 L117 58 L126 78Z" fill="#3A72AE"/>
+<path d="M60 170 v-22 a8 8 0 0 1 16 0 v22" fill="#D4A23A"/>
+<path d="M134 128 Q160 116 160 126 V166 Q160 158 134 162Z" fill="#fff" stroke="#2E9E5B" stroke-width="3"/><path d="M186 128 Q160 116 160 126 V166 Q160 158 186 162Z" fill="#fff" stroke="#2E9E5B" stroke-width="3"/>
+<path d="M140 136 h14 M140 144 h14 M140 152 h12 M166 136 h14 M166 144 h14 M168 152 h12" stroke="#9CCFAE" stroke-width="2"/>
+<path d="M140 176 L180 166 M140 166 L180 176" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/>
+<rect x="225" y="126" width="54" height="44" rx="4" fill="#E07A3F"/><rect x="248" y="126" width="8" height="44" fill="#FBF1D9"/><rect x="220" y="117" width="64" height="13" rx="3" fill="#C9506B"/>
+<ellipse cx="243" cy="112" rx="10" ry="6" fill="#FBF1D9"/><ellipse cx="261" cy="112" rx="10" ry="6" fill="#FBF1D9"/>
+<path d="M252 96 C246 90 238 92 240 99 C242 104 252 108 252 108 C252 108 262 104 264 99 C266 92 258 90 252 96Z" fill="#E8546B"><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="2s" repeatCount="indefinite"/></path>
+<g font-family="Cairo" font-weight="800" font-size="15" text-anchor="middle" fill="#1E3A20"><text x="75" y="196">صلاة</text><text x="160" y="196">قرآن</text><text x="252" y="196">مساعدة</text></g></svg>`,
+haqq:`<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="220" rx="20" fill="#E5EDF7"/>
+<path d="M0 182 H320 V220 H0Z" fill="#C9DCF3"/>
+<g opacity=".9"><rect x="140" y="140" width="44" height="42" fill="#fff" stroke="#9FBCE3" stroke-width="2"/><path d="M144 141 Q162 110 180 141Z" fill="#7FB3E8"/><rect x="186" y="118" width="9" height="64" fill="#fff" stroke="#9FBCE3" stroke-width="2"/><path d="M185 119 L190.5 106 L196 119Z" fill="#7FB3E8"/><path d="M156 182 v-14 a6 6 0 0 1 12 0 v14" fill="#F5C66A"/></g>
+<g transform="translate(232 0)"><rect x="-26" y="122" width="52" height="62" rx="20" fill="#3A72AE"/><circle cx="0" cy="98" r="24" fill="#F2C79B"/><path d="M-24 92 Q-22 70 0 70 Q22 70 24 92 Q12 82 0 84 Q-12 82 -24 92Z" fill="#4A2E1A"/><circle cx="-8" cy="98" r="3" fill="#333"/><circle cx="8" cy="98" r="3" fill="#333"/><path d="M-8 108 Q0 115 8 108" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(96 0)"><rect x="-26" y="126" width="52" height="58" rx="20" fill="#E07A3F"/><circle cx="0" cy="104" r="22" fill="#F2C79B"/><path d="M-22 98 Q-20 78 0 78 Q20 78 22 98 Q10 90 0 92 Q-10 90 -22 98Z" fill="#2E1E12"/><circle cx="-7" cy="104" r="3" fill="#333"/><circle cx="7" cy="104" r="3" fill="#333"/><path d="M-7 113 Q0 119 7 113" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<rect x="160" y="18" width="140" height="52" rx="16" fill="#fff" stroke="#3A72AE" stroke-width="3"/><path d="M228 70 L236 84 L244 70Z" fill="#fff" stroke="#3A72AE" stroke-width="3" stroke-linejoin="round"/><path d="M229 69 L243 69" stroke="#fff" stroke-width="4"/>
+<text x="230" y="52" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="15" fill="#24578F">يلا نصلي سوا ✅</text>
+<text x="96" y="64" text-anchor="middle" font-size="30">💡</text>
+<text x="160" y="208" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="15" fill="#24578F">نشجّع بعض على الخير بلطف</text></svg>`,
+sabr:`<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="220" rx="20" fill="#FFF8E8"/>
+<circle cx="38" cy="40" r="20" fill="#FFD34D"/>
+<path d="M0 160 H320 V220 H0Z" fill="#A9784F"/><path d="M0 160 H320" stroke="#7D5535" stroke-width="4"/>
+<g transform="translate(320 0) scale(-1 1)">
+<ellipse cx="62" cy="172" rx="9" ry="6" fill="#6B4226"/>
+<path d="M160 160 V128" stroke="#3E9B4F" stroke-width="5" stroke-linecap="round"/><path d="M160 138 C148 130 142 120 146 114 C156 118 160 128 160 138Z" fill="#59B36B"/><path d="M160 134 C172 126 178 116 174 110 C164 114 160 124 160 134Z" fill="#59B36B"/>
+<path d="M258 160 V80" stroke="#3E9B4F" stroke-width="6" stroke-linecap="round"/><path d="M258 130 C238 124 230 110 234 102 C250 106 258 118 258 130Z" fill="#59B36B"/><path d="M258 112 C278 106 286 92 282 84 C266 88 258 100 258 112Z" fill="#59B36B"/>
+<g transform="translate(258 70)"><g fill="#E8546B"><ellipse cx="0" cy="-14" rx="8" ry="14"/><ellipse cx="0" cy="-14" rx="8" ry="14" transform="rotate(72)"/><ellipse cx="0" cy="-14" rx="8" ry="14" transform="rotate(144)"/><ellipse cx="0" cy="-14" rx="8" ry="14" transform="rotate(216)"/><ellipse cx="0" cy="-14" rx="8" ry="14" transform="rotate(288)"/></g><circle r="8" fill="#F6C343"/></g>
+<g stroke="#D4A23A" stroke-width="4" fill="none" stroke-linecap="round"><path d="M88 150 H126 M118 142 L126 150 L118 158"/><path d="M188 150 H226 M218 142 L226 150 L218 158"/></g></g>
+<g font-family="Cairo" font-weight="800" font-size="14" text-anchor="middle" fill="#5B3A1E"><text x="258" y="200">بذرة</text><text x="160" y="200">صبر وسقاية</text><text x="62" y="200">وردة جميلة</text></g>
+<text x="190" y="44" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="16" fill="#8A5F12">الصبر بيطلّع أحلى نتيجة 🌷</text></svg>`,
+win:`<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="220" rx="20" fill="#FBF1D9"/>
+<circle cx="236" cy="88" r="66" fill="#DFF2E6" stroke="#2E9E5B" stroke-width="4"/><circle cx="84" cy="88" r="66" fill="#E5EDF7" stroke="#3A72AE" stroke-width="4"/>
+<g font-family="Cairo" font-weight="800" text-anchor="middle"><text x="236" y="50" font-size="17" fill="#1C7A43">نفسي</text><text x="84" y="50" font-size="17" fill="#24578F">غيري</text></g>
+${svgIc("heart",248,70,32)}${svgIc("gift",192,70,32)}${svgIc("speech",96,70,32)}${svgIc("seedling",40,70,32)}
+<g font-family="Cairo" font-weight="700" font-size="12" text-anchor="middle" fill="#333"><text x="264" y="120">إيمان</text><text x="208" y="120">عمل صالح</text><text x="112" y="120">بالحق</text><text x="56" y="120">بالصبر</text></g>
+${svgIc("trophy",140,150,40)}
+<text x="160" y="208" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="14" fill="#8A5F12">اللي يجمع الأربعة يكسب</text></svg>`
+};
+
+/* ---------- التفسير المصور ---------- */
+const TAFSIR = [
+  {ayah:"وَالْعَصْرِ",n:"١",img:"time",title:"ربنا بيحلف بالوقت ⏳",
+   simple:"ربنا سبحانه بيحلف بـ«العصر»، يعني الزمن: الليل والنهار اللي بنعيش فيهم. والوقت ده هو اللي بنعمل فيه كل حاجة، الخير والشر.",
+   extra:`<div class="note">🛑 <b>خلي بالك:</b> ربنا يحلف باللي هو عايزه من خلقه، أما إحنا فمانحلفش غير بالله بس.</div>`,
+   src:[{q:"«العصر: الزمان الذي يقع فيه حركات بني آدم، من خير وشر».",b:"تفسير ابن كثير، وذكر قول تاني إن العصر هو العشيّ (آخر النهار)، وقال: والمشهور الأول"},
+        {q:"«ولا يجوز للعبد أن يقسم إلا بالله».",b:"التفسير الميسر"}]},
+  {ayah:"إِنَّ الْإِنسَانَ لَفِي خُسْرٍ",n:"٢",img:"loss",title:"الإنسان في خسارة 📉",
+   simple:"ربنا بيأكد بكلمتين تأكيد («إِنَّ» و«لَـ») إن الإنسان في خسارة ونقص. والخسران هو عكس الكسبان. وكل يوم بيعدّي من عمرنا، لو ما ملناهوش بالخير يبقى خسارة.",
+   src:[{q:"«أقسم الله بالدهر على أن بني آدم لفي هلكة ونقصان».",b:"التفسير الميسر"},
+        {q:"«أن كل إنسان خاسر، والخاسر ضد الرابح».",b:"تفسير السعدي"}]},
+  {ayah:"إِلَّا الَّذِينَ آمَنُوا",n:"٣",img:"iman",title:"الصفة الأولى: الإيمان ❤️",
+   simple:"«إِلَّا» يعني: ما عدا! فيه ناس هتنجو من الخسارة. أول صفة فيهم إنهم آمنوا، يعني صدّقوا بقلوبهم بكل اللي ربنا أمرنا نؤمن بيه. والإيمان محتاج علم، عشان كده لازم نتعلم ديننا.",
+   extra:`<div class="tchips"><span class="tchip">بالله</span><span class="tchip">وملائكته</span><span class="tchip">وكتبه</span><span class="tchip">ورسله</span><span class="tchip">واليوم الآخر</span><span class="tchip">والقدر خيره وشره</span></div>`,
+   src:[{q:"«الإيمان بما أمر الله بالإيمان به، ولا يكون الإيمان بدون العلم».",b:"تفسير السعدي"}]},
+  {ayah:"وَعَمِلُوا الصَّالِحَاتِ",n:"٣",img:"amal",title:"الصفة التانية: العمل الصالح 🤲",
+   simple:"الإيمان لازم يبان في أفعالنا. والعمل الصالح هو كل حاجة خير: حاجات بينك وبين ربنا، وحاجات بينك وبين الناس.",
+   extra:`<div class="cols2"><div class="col"><b>🕌 حق ربنا:</b> الصلاة، قراءة القرآن، ذكر الله</div><div class="col"><b>👨‍👩‍👧 حق الناس:</b> بر الوالدين، الصدق، مساعدة اللي محتاج</div></div>`,
+   src:[{q:"«والعمل الصالح، وهذا شامل لأفعال الخير كلها، الظاهرة والباطنة، المتعلقة بحق الله وحق عباده، الواجبة والمستحبة».",b:"تفسير السعدي"}]},
+  {ayah:"وَتَوَاصَوْا بِالْحَقِّ",n:"٣",img:"haqq",title:"الصفة التالتة: التواصي بالحق 🗣️",
+   simple:"«تَوَاصَوْا» يعني كل واحد يوصّي التاني. و«الحق» هنا هو الإيمان والعمل الصالح. يعني ما نكتفيش إننا نبقى كويسين لوحدنا، لكن نشجّع بعض على الخير.",
+   src:[{q:"«والتواصي بالحق، الذي هو الإيمان والعمل الصالح، أي: يوصي بعضهم بعضًا بذلك، ويحثه عليه، ويرغبه فيه».",b:"تفسير السعدي"},
+        {q:"«وأوصى بعضهم بعضًا بالاستمساك بالحق، والعمل بطاعة الله».",b:"التفسير الميسر"}]},
+  {ayah:"وَتَوَاصَوْا بِالصَّبْرِ",n:"٣",img:"sabr",title:"الصفة الرابعة: التواصي بالصبر 🌱",
+   simple:"ونوصّي بعض بالصبر. والعلماء قالوا الصبر هنا 3 أنواع:",
+   extra:`<div class="cols2" style="grid-template-columns:1fr 1fr 1fr"><div class="col"><b>🕌 على الطاعة</b><br>زي الصلاة في وقتها حتى لو بنلعب</div><div class="col"><b>🚫 عن المعصية</b><br>زي إني ما أغشش حتى لو سهل</div><div class="col"><b>💪 على الصعب</b><br>زي لما أتعب أو حاجة تزعلني</div></div>`,
+   src:[{q:"«والتواصي بالصبر على طاعة الله، وعن معصية الله، وعلى أقدار الله المؤلمة».",b:"تفسير السعدي"}]},
+  {ayah:"الخلاصة",n:"🏆",img:"win",title:"إزاي أكسب؟ 🏆",
+   simple:"أول صفتين (الإيمان والعمل الصالح) بيصلّحوا نفسك أنت. وآخر صفتين (التواصي بالحق والتواصي بالصبر) بتساعد بيهم غيرك. واللي يجمع الأربعة ينجو من الخسارة ويكسب.",
+   src:[{q:"«فبالأمرين الأولين يكمل الإنسان نفسه، وبالأمرين الأخيرين يكمل غيره».",b:"تفسير السعدي"}]},
+];
+
+/* ---------- الترديد ---------- */
+const LEVELS = [
+  {name:"🌱 مستوى 1",r:3,f:1,color:"#E8546B",flower:"🌷"},
+  {name:"🌸 مستوى 2",r:5,f:3,color:"#9B59D0",flower:"🌸"},
+  {name:"🌻 مستوى 3",r:7,f:5,color:"#F2B705",flower:"🌻"},
+];
+
+/* ---------- الأنشطة ---------- */
+const TJ_ROUNDS = [
+  {k:"shamsi",label:"اللام الشمسية",col:"var(--rose)",n:3},
+  {k:"qamari",label:"اللام القمرية",col:"var(--sky)",n:3},
+  {k:"ghunna",label:"الغنة (نون مشددة)",col:"var(--sun)",n:1},
+  {k:"ikhfa",label:"الإخفاء",col:"var(--violet)",n:1},
+];
+const PIECES = ["وَالْعَصْرِ","إِنَّ الْإِنسَانَ لَفِي خُسْرٍ","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ","وَتَوَاصَوْا بِالْحَقِّ","وَتَوَاصَوْا بِالصَّبْرِ"];
+const FILL = [
+  {q:"وَ ___",a:"الْعَصْرِ",o:["الْفَجْرِ","الْعَصْرِ","الضُّحَىٰ"]},
+  {q:"إِنَّ الْإِنسَانَ لَفِي ___",a:"خُسْرٍ",o:["نَعِيمٍ","عُسْرٍ","خُسْرٍ"]},
+  {q:"إِلَّا الَّذِينَ ___ وَعَمِلُوا الصَّالِحَاتِ",a:"آمَنُوا",o:["آمَنُوا","صَبَرُوا","تَابُوا"]},
+  {q:"إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا ___",a:"الصَّالِحَاتِ",o:["الْخَيْرَاتِ","الصَّالِحَاتِ","الْحَسَنَاتِ"]},
+  {q:"وَتَوَاصَوْا ___ وَتَوَاصَوْا بِالصَّبْرِ",a:"بِالْحَقِّ",o:["بِالْعِلْمِ","بِالْخَيْرِ","بِالْحَقِّ"]},
+  {q:"وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا ___",a:"بِالصَّبْرِ",o:["بِالصَّبْرِ","بِالشُّكْرِ","بِالْحِلْمِ"]},
+];
+const PAIRS = [["الْعَصْرِ","الزمن والوقت"],["خُسْرٍ","خسارة ونقصان"],["إِلَّا","ما عدا"],["آمَنُوا","صدّقوا بقلوبهم"],["الصَّالِحَاتِ","الأعمال الطيبة"],["تَوَاصَوْا","وصّوا ونصحوا بعض"]];
+const SCENES = [
+  {e:"🕌",t:"سمعت الأذان، فسِبت اللعب وقمت تصلي في وقتها",k:1},
+  {e:"📝",t:"صاحبك عاوز يغش في الامتحان، فقلت له بهدوء: ما ينفعش، ربنا شايفنا",k:2},
+  {e:"⚽",t:"صاحبك زعلان عشان خسر الماتش، فقلت له: معلش، اصبر والمرة الجاية أحسن",k:3},
+  {e:"🌙",t:"وأنت لوحدك في الأوضة، عارف ومصدّق إن ربنا معاك وشايفك",k:0},
+  {e:"👵",t:"شِلت الشنطة التقيلة عن تيتة وساعدتها",k:1},
+  {e:"📖",t:"أخوك الصغير زهق من الحفظ، فقلت له: كمّل، أنا هحفظ معاك",k:3},
+  {e:"🗣️",t:"سمعت حد بيقول كلمة وحشة، فقلت له بأدب: الكلمة الحلوة أحسن",k:2},
+];
+const KEYS = ["آمنوا","عملوا الصالحات","تواصوا بالحق","تواصوا بالصبر"];
+const SORT = [
+  {e:"🕌",t:"صليت العصر في وقتها",w:1,why:"ده عمل صالح ✅"},
+  {e:"📱",t:"قعدت اليوم كله على الموبايل ومذاكرتش",w:0,why:"الوقت راح من غير فايدة 😕"},
+  {e:"📖",t:"حفظت آية جديدة",w:1,why:"استغليت وقتك في الخير ✅"},
+  {e:"😠",t:"زعّلت أخويا ومعتذرتش",w:0,why:"ده مش من العمل الصالح 😕"},
+  {e:"🤝",t:"ساعدت صاحبي يفهم الدرس",w:1,why:"عمل صالح وتعاون على الخير ✅"},
+  {e:"🌱",t:"حد ضايقني فصبرت ومزعقتش",w:1,why:"ده صبر ✅"},
+  {e:"😴",t:"كسلت ونمت عن الصلاة",w:0,why:"ضيّعت حاجة مهمة 😕"},
+  {e:"🗣️",t:"شجعت صاحبي يصلي معايا",w:1,why:"ده تواصي بالحق ✅"},
+];
+const TF = [
+  {t:"«العصر» في السورة معناه الزمن والوقت",a:true,why:"صح! ابن عباس قال: العصر هو الدهر."},
+  {t:"ربنا قال إن الإنسان كسبان على طول",a:false,why:"غلط! قال إنه في خسارة.. إلا اللي عندهم الأربع صفات."},
+  {t:"الناجين من الخسارة عندهم 4 صفات",a:true,why:"صح! إيمان، وعمل صالح، وتواصي بالحق، وتواصي بالصبر."},
+  {t:"عادي نحلف بالوقت زي ما ربنا حلف بيه",a:false,why:"غلط! إحنا مانحلفش غير بالله."},
+  {t:"الصبر بيكون على الحاجات الصعبة بس",a:false,why:"غلط! كمان صبر على الطاعة، وصبر عن المعصية."},
+  {t:"التواصي بالحق يعني نشجّع بعض على الإيمان والعمل الصالح",a:true,why:"صح! ده كلام السعدي في تفسيره."},
+];
+const QUIZ = [
+  {q:"سورة العصر فيها كام آية؟",o:["3 آيات","5 آيات","7 آيات"],c:0},
+  {q:"ربنا أقسم في أول السورة بإيه؟",o:["الشمس","الوقت والزمن","القمر"],c:1},
+  {q:"يعني إيه «خُسْر»؟",o:["مكسب","فرحة","خسارة ونقصان"],c:2},
+  {q:"كام صفة للناس اللي بتنجو من الخسارة؟",o:["2","3","4"],c:2},
+  {q:"«وتواصوا بالحق» يعني إيه؟",o:["نشجّع بعض على الإيمان والخير","نسافر مع بعض","نسكت عن الغلط"],c:0},
+  {q:"الصبر في السورة على إيه؟",o:["على الحاجات الصعبة بس","على الطاعة، وعن المعصية، وعلى الصعب","مفيش صبر في السورة"],c:1},
+  {q:"إحنا بنحلف بإيه؟",o:["بالله بس","بالوقت","بأي حاجة"],c:0},
+  {q:"اللام في كلمة «الصَّالِحَاتِ» نوعها إيه؟",o:["قمرية","شمسية","مفيش لام"],c:1},
+  {q:"اللام في كلمة «الْعَصْرِ» نوعها إيه؟",o:["قمرية","شمسية","مفيش لام"],c:0},
+];
+
+/* ---------- الأنشطة العملية ---------- */
+const DAYS = ["السبت","الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة"];
+const TASKS = [{e:"🕌",t:"صليت في وقتها"},{e:"🤲",t:"عملت خير لحد"},{e:"🗣️",t:"شجّعت حد على الخير"},{e:"🌱",t:"صبرت على حاجة"},{e:"⏳",t:"استغليت وقتي صح"}];
+const PLAN = [
+  {k:"sleep",e:"😴",t:"نوم",v:9,c:"#9FB7E0"},
+  {k:"school",e:"🏫",t:"مدرسة ومذاكرة",v:8,c:"#F6C343"},
+  {k:"pray",e:"🕌",t:"صلاة وقرآن",v:1,c:"#2E9E5B"},
+  {k:"family",e:"🏠",t:"مساعدة أهلي",v:1,c:"#E07A3F"},
+  {k:"play",e:"⚽",t:"لعب ورياضة",v:2,c:"#7A5BC4"},
+  {k:"screen",e:"📱",t:"موبايل وتلفزيون",v:3,c:"#C9506B"},
+];
+const ADV_MSGS = ["يلا نصلي سوا 🕌","أنا معاك، اصبر وهتنجح 🌱","تعالَ نحفظ سورة العصر سوا 📖","الصدق دايمًا أحلى 💚","وقتك غالي، استغله في الخير ⏳","ربنا بيحب اللي بيساعد غيره 🤲"];
+const ADV_COLS = ["#24578F","#2E9E5B","#C9506B","#7A5BC4","#E07A3F"];
+const JAR_COLS = ["#2E9E5B","#C9506B","#3A7BC8"];
+const JAR_NAMES = ["على طاعة","عن غلط","على حاجة صعبة"];
+const FRUIT_SLOTS = [[110,120],[150,90],[190,70],[230,95],[270,120],[130,160],[175,140],[220,150],[260,165],[90,155],[200,110],[160,60],[240,60],[120,95],[290,145],[150,175],[205,180],[80,125],[300,110],[185,40]];
+
+/* =========================================================
+   أدوات مساعدة
+   ========================================================= */
+let stars=0;
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const store={
+  get(k,d){try{const v=localStorage.getItem("bayan_asr_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("bayan_asr_"+k,JSON.stringify(v))}catch(e){}}
+};
+function addStar(n=1){stars+=n;$("#scount").textContent=stars;const el=$("#stars");el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");ding(880)}
+let actx;
+function ding(f=660,d=.15){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d+.2);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d+.2)}catch(e){}}
+function buzz(){ding(200,.12)}
+function confetti(n=60){const cols=["#24578F","#D4A23A","#E07A3F","#3A7BC8","#C9506B","#7A5BC4"];for(let i=0;i<n;i++){const c=document.createElement("div");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.animationDuration=(1.8+Math.random()*1.8)+"s";c.style.animationDelay=Math.random()*.4+"s";c.style.borderRadius=Math.random()>.5?"50%":"2px";document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
+function renderAyat(el,onClick,extra){
+  el.innerHTML="";let cur=1;
+  WORDS.forEach((w,i)=>{
+    if(w.a!==cur){el.insertAdjacentHTML("beforeend",`<span class="num">﴿${ARNUM[cur]}﴾</span> `);cur=w.a}
+    const s=document.createElement("span");s.className="w";s.textContent=w.t;s.dataset.i=i;
+    w.tj.forEach(t=>s.classList.add("t-"+t));
+    if(extra)extra(s,w,i);
+    s.addEventListener("click",()=>onClick(s,w,i));
+    el.appendChild(s);el.append(" ");
+  });
+  el.insertAdjacentHTML("beforeend",`<span class="num">﴿${ARNUM[AYAT.length]}﴾</span>`);
+}
+/* تركيب الأيقونات */
+$$("[data-ic]").forEach(el=>{if(el.tagName!=="SECTION")el.outerHTML=ic(el.dataset.ic,+el.dataset.s||(el.closest("h2,h3")?50:26))});
+
+function shakeEl(el){el.classList.remove("wrong");void el.offsetWidth;el.classList.add("wrong")}
+
+/* =========================================================
+   التنقل بين الأقسام
+   ========================================================= */
+const secs=$$("section");
+const nav=$("#nav");
+secs.forEach((s,i)=>{const b=document.createElement("button");b.innerHTML=`${ic(s.dataset.ic,24)}${s.dataset.title}`;b.onclick=()=>go(i);nav.appendChild(b)});
+function go(i){secs.forEach((s,j)=>s.classList.toggle("show",j===i));[...nav.children].forEach((b,j)=>{b.classList.toggle("active",j===i);if(j<i)b.classList.add("done")});nav.children[i].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});window.scrollTo({top:0,behavior:"smooth"})}
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.go)));
+go(0);
+
+let ang=0;setInterval(()=>{ang=(ang+6)%360;$("#mh").setAttribute("transform",`rotate(${ang} 100 100)`);$("#hh").setAttribute("transform",`rotate(${ang/12} 100 100)`)},120);
+
+/* =========================================================
+   السورة ومعاني الكلمات
+   ========================================================= */
+const seen=new Set();
+renderAyat($("#ayatMeaning"),(s,w,i)=>{
+  $$("#ayatMeaning .w").forEach(x=>x.classList.remove("sel"));s.classList.add("sel");
+  $("#meaning").innerHTML=`<span class="ico">${w.e}</span><span><b>${w.t}</b><br>${w.m}</span>`;
+  if(!seen.has(i)){seen.add(i);addStar()}else ding(520,.08);
+});
+$("#tjBtn").onclick=()=>{const a=$("#ayatMeaning");a.classList.toggle("tj");$("#tjBtn").classList.toggle("on");$("#legend").classList.toggle("show",a.classList.contains("tj"))};
+
+/* =========================================================
+   التفسير المصور
+   ========================================================= */
+let ti=0;const tSeen=new Set();
+TAFSIR.forEach((_,i)=>{const d=document.createElement("i");d.onclick=()=>{ti=i;renderT()};$("#tDots").appendChild(d)});
+function renderT(){
+  const t=TAFSIR[ti];
+  $("#tImg").innerHTML=IMG[t.img];
+  $("#tAyah").innerHTML=t.ayah==="الخلاصة"?"الخلاصة 🏆":`${t.ayah} <span class="num">﴿${t.n}﴾</span>`;
+  $("#tTitle").textContent=t.title;
+  $("#tSimple").textContent=t.simple;
+  $("#tExtra").innerHTML=t.extra||"";
+  $("#tSrc").innerHTML=t.src.map(s=>`<div class="src">${s.q}<small>📚 ${s.b}</small></div>`).join("");
+  if(!tSeen.has(ti)){tSeen.add(ti);addStar()}
+  [...$("#tDots").children].forEach((d,i)=>{d.classList.toggle("on",i===ti);d.classList.toggle("seen",tSeen.has(i)&&i!==ti)});
+  $("#tPrev").disabled=ti===0;
+  $("#tNext").textContent=ti===TAFSIR.length-1?"يلا نردّد ←":"اللي بعدها ←";
+  if(tSeen.size===TAFSIR.length&&!renderT.done){renderT.done=true;confetti(40)}
+}
+$("#tPrev").onclick=()=>{if(ti>0){ti--;renderT()}};
+$("#tNext").onclick=()=>{if(ti<TAFSIR.length-1){ti++;renderT()}else go(3)};
+renderT();
+
+/* =========================================================
+   الترديد (الوردة)
+   ========================================================= */
+const petals=$("#petals");
+for(let i=0;i<8;i++){const e=document.createElementNS("http://www.w3.org/2000/svg","ellipse");e.setAttribute("cx",150);e.setAttribute("cy",86);e.setAttribute("rx",13);e.setAttribute("ry",26);e.setAttribute("transform",`rotate(${i*45} 150 112)`);petals.appendChild(e)}
+const stem=$("#stem");const stemLen=stem.getTotalLength();
+stem.style.strokeDasharray=stemLen;stem.style.transition="stroke-dashoffset .6s";
+let rep=store.get("rep",{lv:0,done:[],pos:[0,0,0]});
+let steps=[];
+function buildSteps(l){
+  const L=LEVELS[l],s=[];
+  AYAT.forEach((a,i)=>{for(let k=0;k<L.r;k++)s.push({lab:`الآية ${ARNUM[i+1]}`,txt:a+` <span class="num">﴿${ARNUM[i+1]}﴾</span>`,k:k+1,of:L.r,full:false})});
+  const all=AYAT.map((a,i)=>a+` <span class="num">﴿${ARNUM[i+1]}﴾</span>`).join(" ");
+  for(let k=0;k<L.f;k++)s.push({lab:"السورة كاملة",txt:all,k:k+1,of:L.f,full:true});
+  return s;
+}
+function unlocked(l){return l===0||rep.done.includes(l-1)}
+function renderLevels(){
+  const box=$("#repLevels");box.innerHTML="";
+  LEVELS.forEach((L,i)=>{const b=document.createElement("button");b.className="chip"+(i===rep.lv?" on":"");
+    b.textContent=(rep.done.includes(i)?"✅ ":unlocked(i)?"":"🔒 ")+L.name+` (كل آية ${L.r} مرات)`;
+    b.disabled=!unlocked(i);b.onclick=()=>{rep.lv=i;store.set("rep",rep);renderRep()};box.appendChild(b)});
+}
+function grow(p){
+  const c=v=>Math.max(0,Math.min(1,v));
+  stem.style.strokeDashoffset=stemLen*(1-c(p/.4));
+  $("#leaf1").style.transform=`scale(${p>=.15?1:0})`;
+  $("#leaf2").style.transform=`scale(${p>=.3?1:0})`;
+  $("#bud").style.transform=`scale(${p>=.4&&p<.55?1:0})`;
+  const fp=c((p-.5)/.5);
+  petals.style.transform=`scale(${fp})`;
+  $("#fcenter").style.transform=`scale(${p>=.5?Math.max(.5,fp):0})`;
+  $("#water").style.height=(p*100)+"%";
+}
+function dropAnim(){
+  const d=document.createElementNS("http://www.w3.org/2000/svg","path");
+  d.setAttribute("d","M150 20 C146 28 142 32 142 37 a8 8 0 0 0 16 0 C158 32 154 28 150 20Z");d.setAttribute("fill","#4FA3E0");d.setAttribute("class","drop");
+  $("#drops").appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform="translateY(210px)";d.style.opacity="0"}));
+  setTimeout(()=>d.remove(),1000);
+}
+function renderGarden(){
+  const g=$("#garden");
+  g.innerHTML=rep.done.length?`<small>🌼 حديقتي:</small> `+rep.done.sort().map(i=>LEVELS[i].flower).join(" "):`<small>🌼 حديقتك فاضية.. كمّل المستوى عشان تزرع أول وردة!</small>`;
+}
+function renderRep(){
+  renderLevels();renderGarden();
+  const L=LEVELS[rep.lv];steps=buildSteps(rep.lv);
+  petals.setAttribute("fill",L.color);
+  const pos=rep.pos[rep.lv];
+  grow(pos/steps.length);
+  $("#repFb").textContent="";$("#repFb").className="fb";
+  if(pos>=steps.length){
+    $("#repLabel").textContent="🎉 خلّصت المستوى!";
+    $("#repTxt").className="repTxt small";
+    $("#repTxt").innerHTML=rep.lv<LEVELS.length-1?"ما شاء الله! وردتك اتفتحت 🌷 المستوى اللي بعده اتفتح لك":"ما شاء الله! خلّصت كل المستويات وحديقتك كملت 🌷🌸🌻";
+    $("#repCounter").innerHTML="";$("#repBtn").disabled=true;return;
+  }
+  $("#repBtn").disabled=false;
+  const s=steps[pos];
+  $("#repLabel").textContent=`${s.lab} • المرة ${s.k} من ${s.of}`;
+  $("#repTxt").className="repTxt"+(s.full?" small":"");
+  $("#repTxt").innerHTML=s.txt;
+  $("#repCounter").innerHTML=Array.from({length:s.of},(_,i)=>`<i class="${i<s.k-1?"on":""}"></i>`).join("");
+}
+$("#repBtn").onclick=()=>{
+  const lv=rep.lv;if(rep.pos[lv]>=steps.length)return;
+  const prev=steps[rep.pos[lv]];
+  rep.pos[lv]++;dropAnim();ding(700+rep.pos[lv]*8,.1);
+  const p=rep.pos[lv];
+  if(p>=steps.length){
+    if(!rep.done.includes(lv))rep.done.push(lv);
+    store.set("rep",rep);addStar(5);confetti(90);ding(990,.3);
+    if(lv<LEVELS.length-1){setTimeout(()=>{rep.lv=lv+1;store.set("rep",rep);renderRep()},3500)}
+    renderRep();return;
+  }
+  store.set("rep",rep);
+  if(prev.k===prev.of){addStar();$("#repFb").className="fb ok";$("#repFb").textContent=prev.full?"برافو! 👏":`برافو! خلّصت ${prev.lab} 👏`}
+  setTimeout(()=>renderRep(),prev.k===prev.of?900:0);
+};
+$("#repUndo").onclick=()=>{if(rep.pos[rep.lv]>0&&rep.pos[rep.lv]<steps.length){rep.pos[rep.lv]--;store.set("rep",rep);renderRep()}};
+$("#repReset").onclick=()=>{rep.pos[rep.lv]=0;store.set("rep",rep);renderRep()};
+renderRep();
+
+/* =========================================================
+   في حياتي: الأنشطة العملية
+   ========================================================= */
+$$("#ptabs .chip").forEach(c=>c.onclick=()=>{$$("#ptabs .chip").forEach(x=>x.classList.toggle("on",x===c));$$(".ppanel").forEach(p=>p.classList.toggle("show",p.dataset.p===c.dataset.p))});
+
+/* تحدي الأسبوع */
+let week=store.get("week",TASKS.map(()=>DAYS.map(()=>false)));
+function renderWeek(){
+  const w=$("#week");w.innerHTML=`<div></div>`+DAYS.map(d=>`<div class="h">${d}</div>`).join("");
+  TASKS.forEach((t,r)=>{
+    w.insertAdjacentHTML("beforeend",`<div class="tk">${t.e} ${t.t}</div>`);
+    DAYS.forEach((_,c)=>{const b=document.createElement("button");b.className="cell"+(week[r][c]?" on":"");b.textContent=week[r][c]?"✔":"";
+      b.onclick=()=>{week[r][c]=!week[r][c];if(week[r][c]){addStar()}store.set("week",week);renderWeek()};w.appendChild(b)});
+  });
+  const n=week.flat().filter(Boolean).length,tot=TASKS.length*DAYS.length;
+  $("#weekProg").style.width=(n/tot*100)+"%";
+  $("#weekBadge").textContent=n===tot?"🏅 أسبوع كامل! أنت بطل سورة العصر":n>=tot/2?`💪 ${n} من ${tot}.. كمّل يا بطل!`:`${n} من ${tot} ⭐`;
+  if(n===tot&&!renderWeek.c){renderWeek.c=true;confetti(80)}
+}
+$("#weekReset").onclick=()=>{week=TASKS.map(()=>DAYS.map(()=>false));renderWeek.c=false;store.set("week",week);renderWeek()};
+renderWeek();
+
+/* ساعة يومي */
+const planV=store.get("plan",Object.fromEntries(PLAN.map(p=>[p.k,p.v])));
+function renderPlanRows(){
+  $("#plan").innerHTML=PLAN.map(p=>`<div class="prow"><span>${p.e} ${p.t}</span><input type="range" min="0" max="12" step="0.5" value="${planV[p.k]}" data-k="${p.k}"><b id="pv-${p.k}">${planV[p.k]}</b></div>`).join("");
+  $$("#plan input").forEach(i=>i.oninput=()=>{planV[i.dataset.k]=+i.value;$("#pv-"+i.dataset.k).textContent=i.value;store.set("plan",planV);renderPlan()});
+}
+function renderPlan(){
+  const tot=PLAN.reduce((s,p)=>s+planV[p.k],0),rest=24-tot;
+  $("#stack").innerHTML=PLAN.map(p=>`<span style="width:${planV[p.k]/Math.max(24,tot)*100}%;background:${p.c}" title="${p.t}">${planV[p.k]>=1?p.e:""}</span>`).join("")+(rest>0?`<span style="width:${rest/24*100}%;background:#fff" title="وقت فاضي">⚪</span>`:"");
+  const msgs=[];
+  if(tot>24)msgs.push(`⚠️ مجموعهم ${tot} ساعة! اليوم 24 ساعة بس.. قلّل حاجة.`);
+  else msgs.push(`⏳ استخدمت ${tot} ساعة، وفاضل ${rest} ساعة.`);
+  if(planV.pray<0.5)msgs.push("🕌 الصلاة مش موجودة في يومك! الصلوات الخمس محتاجين وقت، ضيفه.");
+  if(planV.screen>planV.pray+planV.family+planV.play&&planV.screen>2)msgs.push("📱 وقت الشاشة أكتر من وقت الصلاة والمساعدة واللعب مع بعض.. تفتكر ممكن تكسب منه ساعة للخير؟");
+  if(planV.family>=1)msgs.push("🏠 جميل إنك بتساعد أهلك، ده عمل صالح!");
+  if(tot<=24&&planV.pray>=1&&planV.screen<=2)msgs.push("🌟 يومك متقسّم حلو.. ده كسب للوقت!");
+  $("#planFb").innerHTML=msgs.join("<br>");
+}
+renderPlanRows();renderPlan();
+
+/* بطاقة نصيحة */
+let advMsg=0,advCol=0;
+$("#advMsgs").innerHTML=ADV_MSGS.map((m,i)=>`<button class="chip${i===0?" on":""}" data-i="${i}">${m}</button>`).join("");
+$("#advCols").innerHTML=ADV_COLS.map((c,i)=>`<button class="chip${i===0?" on":""}" data-i="${i}" style="background:${c};width:34px;height:34px;padding:0;border-color:${i===0?"#000":"transparent"}"></button>`).join("");
+$$("#advMsgs .chip").forEach(b=>b.onclick=()=>{advMsg=+b.dataset.i;$$("#advMsgs .chip").forEach(x=>x.classList.toggle("on",x===b));renderAdv()});
+$$("#advCols .chip").forEach(b=>b.onclick=()=>{advCol=+b.dataset.i;$$("#advCols .chip").forEach(x=>x.style.borderColor=x===b?"#000":"transparent");renderAdv()});
+$("#advName").oninput=renderAdv;$("#advFrom").oninput=renderAdv;
+function renderAdv(){
+  const to=$("#advName").value.trim()||"صاحبي الغالي",fr=$("#advFrom").value.trim();
+  $("#advCard").style.background=`linear-gradient(135deg,${ADV_COLS[advCol]},${ADV_COLS[(advCol+1)%ADV_COLS.length]})`;
+  $("#advCard").innerHTML=`<div class="to">إلى: ${to} 💌</div><div class="msg">${ADV_MSGS[advMsg]}</div><div class="ay">﴿وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ﴾</div>${fr?`<div class="from">من: ${fr}</div>`:""}`;
+}
+renderAdv();
+
+/* برطمان الصبر */
+let jar=store.get("jar",[]);
+function renderJar(){
+  const j=$("#jar");j.innerHTML="";
+  jar.slice(0,63).forEach((t,i)=>{const row=Math.floor(i/7),col=i%7;const m=document.createElement("div");m.className="mb";m.style.background=JAR_COLS[t];m.style.left=(8+col*28+(row%2?10:0)-(col===6&&row%2?10:0))+"px";m.style.bottom=(6+row*24)+"px";m.style.animation="none";j.appendChild(m)});
+  $("#jarCount").innerHTML=JAR_NAMES.map((n,i)=>`<span><i class="dot" style="background:${JAR_COLS[i]}"></i>${n}: ${jar.filter(x=>x===i).length}</span>`).join("");
+  $("#jarBadge").textContent=jar.length>=30?"🏆 بطل الصبر! ربنا يحب الصابرين":jar.length>=10?"🌟 ما شاء الله! صبرك بيزيد":jar.length?`${jar.length} مرة صبرت 💪`:"البرطمان فاضي.. أول ما تصبر على حاجة حط كورة!";
+}
+$$("[data-j]").forEach(b=>b.onclick=()=>{jar.push(+b.dataset.j);store.set("jar",jar);renderJar();const last=$("#jar").lastElementChild;if(last)last.style.animation="";addStar();if(jar.length===10||jar.length===30)confetti(60)});
+$("#jarReset").onclick=()=>{jar=[];store.set("jar",jar);renderJar()};
+renderJar();
+
+/* شجرة الخير */
+let deeds=store.get("deeds",[]);
+const FRUIT_COLS=["#E8546B","#F2B705","#E07A3F","#C9506B"];
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderTree(){
+  $("#fruits").innerHTML=deeds.slice(0,FRUIT_SLOTS.length).map((d,i)=>{const [x,y]=FRUIT_SLOTS[i];return `<g><title>${esc(d)}</title><circle cx="${x}" cy="${y}" r="11" fill="${FRUIT_COLS[i%4]}"/><path d="M${x} ${y-11} q3 -6 8 -6" stroke="#3E7B2F" stroke-width="2.5" fill="none"/></g>`}).join("");
+  $("#deeds").innerHTML=deeds.length?deeds.map(d=>`<span>🍎 ${esc(d)}</span>`).join(""):`<span style="background:#fff;color:var(--muted)">شجرتك مستنية أول عمل صالح 🌱</span>`;
+}
+$("#deedAdd").onclick=()=>{const v=$("#deedIn").value.trim();if(!v){$("#deedIn").focus();return}deeds.push(v);$("#deedIn").value="";store.set("deeds",deeds);renderTree();addStar();if(deeds.length%5===0)confetti(50)};
+$("#deedIn").onkeydown=e=>{if(e.key==="Enter")$("#deedAdd").click()};
+$("#deedReset").onclick=()=>{deeds=[];store.set("deeds",deeds);renderTree()};
+renderTree();
+
+/* =========================================================
+   الأنشطة التفاعلية
+   ========================================================= */
+const actDone=new Set();
+function markDone(a){if(!actDone.has(a)){actDone.add(a);$(`.tile[data-a="${a}"]`).classList.add("done")}}
+$$(".tile").forEach(t=>t.onclick=()=>{$("#hubWrap").style.display="none";$$(".act").forEach(x=>x.classList.toggle("show",x.dataset.a===t.dataset.a));window.scrollTo({top:0,behavior:"smooth"})});
+$$(".back").forEach(b=>b.onclick=()=>{$$(".act").forEach(x=>x.classList.remove("show"));$("#hubWrap").style.display=""});
+
+/* صياد الأحكام */
+let tjR=0,tjFound=0;
+function tjRound(){
+  const r=TJ_ROUNDS[tjR];tjFound=0;
+  $("#tjTask").innerHTML=`اصطاد: <span class="tag" style="background:${r.col}">${r.label}</span>`;
+  $("#tjSub").textContent=`فيه ${r.n} ${r.n===1?"كلمة":"كلمات"} في السورة • جولة ${tjR+1} من ${TJ_ROUNDS.length}`;
+  $("#tjFb").textContent="";$("#tjFb").className="fb";
+  renderAyat($("#ayatTj"),(s,w)=>{
+    if(s.classList.contains("hit"))return;
+    if(w.tj.includes(r.k)){s.classList.add("hit");tjFound++;addStar();
+      if(tjFound===r.n){$("#tjFb").className="fb ok";
+        if(tjR<TJ_ROUNDS.length-1){$("#tjFb").textContent="برافو! 🎉 الجولة الجاية جاية..";setTimeout(()=>{tjR++;tjRound()},1300)}
+        else{$("#tjFb").innerHTML="أنت بطل التجويد! 🏆 خلّصت كل الجولات";markDone("tj");confetti(40);setTimeout(()=>{$("#tjFb").innerHTML+=` <button class="btn ghost sm" onclick="tjR=0;tjRound()">العب تاني</button>`},400)}}
+    }else{s.classList.remove("miss");void s.offsetWidth;s.classList.add("miss");buzz();$("#tjFb").className="fb no";$("#tjFb").textContent="لأ، دي مش فيها الحكم ده.. حاول تاني 💪"}
+  });
+}
+tjRound();
+
+/* رتّب الآيات */
+let ordStep=0;
+function ordInit(){
+  ordStep=0;$("#ordFb").textContent="";
+  $("#slots").innerHTML=PIECES.map((_,i)=>`<div class="slot" id="slot${i}"><span class="k">${i+1}</span><span></span></div>`).join("");
+  $("#pieces").innerHTML="";
+  shuffle(PIECES.map((p,i)=>({p,i}))).forEach(({p,i})=>{const b=document.createElement("button");b.className="piece";b.textContent=p;
+    b.onclick=()=>{
+      if(i===ordStep){b.classList.add("used");const sl=$("#slot"+i);sl.classList.add("fill");sl.lastElementChild.textContent=p;ordStep++;addStar();$("#ordFb").textContent="";
+        if(ordStep===PIECES.length){$("#ordFb").className="fb ok";$("#ordFb").textContent="ممتاز! رتّبت السورة كلها صح 🌟";markDone("ord");confetti(50)}}
+      else{buzz();$("#ordFb").className="fb no";$("#ordFb").textContent="فكّر تاني.. إيه اللي بييجي بعد كده؟ 🤔";b.animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:300})}
+    };$("#pieces").appendChild(b)});
+}
+$("#ordReset").onclick=ordInit;ordInit();
+
+/* كمّل الآية */
+let fi=0,fLock=false;
+function showFill(){
+  $("#fillProg").style.width=(fi/FILL.length*100)+"%";
+  if(fi>=FILL.length){$("#fillQ").innerHTML="خلّصت! 🌟";$("#fillOpts").innerHTML="";$("#fillFb").className="fb ok";$("#fillFb").innerHTML=`كمّلت كل الآيات صح 👏 <button class="btn ghost sm" onclick="fi=0;showFill()">العب تاني</button>`;markDone("fill");confetti(50);return}
+  const f=FILL[fi];fLock=false;$("#fillFb").textContent="";
+  $("#fillQ").innerHTML=f.q.replace("___",`<span class="blank" id="blank"><span style="color:#D9C9A3">؟؟</span></span>`);
+  $("#fillOpts").innerHTML="";
+  shuffle(f.o).forEach(o=>{const b=document.createElement("button");b.className="opt qf";b.textContent=o;
+    b.onclick=()=>{if(fLock)return;
+      if(o===f.a){fLock=true;b.classList.add("right");$("#blank").textContent=o;addStar();$("#fillFb").className="fb ok";$("#fillFb").textContent="صح! 👏";setTimeout(()=>{fi++;showFill()},1100)}
+      else{shakeEl(b);buzz();$("#fillFb").className="fb no";$("#fillFb").textContent="حاول تاني 💪"}};
+    $("#fillOpts").appendChild(b)});
+}
+showFill();
+
+/* طابق الكلمة */
+let mOpen=[],mMatched=0,mLock=false;
+function matchInit(){
+  mOpen=[];mMatched=0;mLock=false;$("#matchFb").textContent="";
+  const cards=shuffle(PAIRS.flatMap((p,i)=>[{i,t:p[0],q:true},{i,t:p[1],q:false}]));
+  $("#mgrid").innerHTML="";
+  cards.forEach(c=>{const b=document.createElement("button");b.className="mcard"+(c.q?" qq":"");b.textContent=c.t;b.dataset.i=c.i;
+    b.onclick=()=>{
+      if(mLock||b.classList.contains("open"))return;
+      b.classList.add("open");mOpen.push(b);ding(600,.05);
+      if(mOpen.length===2){
+        const [a,d]=mOpen;
+        if(a.dataset.i===d.dataset.i){a.classList.add("ok");d.classList.add("ok");mOpen=[];mMatched++;addStar();
+          if(mMatched===PAIRS.length){$("#matchFb").className="fb ok";$("#matchFb").textContent="طابقت كل الكلمات! 🧠🌟";markDone("match");confetti(60)}}
+        else{mLock=true;buzz();setTimeout(()=>{a.classList.remove("open");d.classList.remove("open");mOpen=[];mLock=false},900)}
+      }};
+    $("#mgrid").appendChild(b)});
+}
+$("#matchReset").onclick=matchInit;matchInit();
+
+/* مفاتيح النجاة */
+let sc=0,locked=false;
+function showScene(){
+  $("#keyProg").style.width=(sc/SCENES.length*100)+"%";
+  if(sc>=SCENES.length){$("#scene").innerHTML=`<span class="e">🗝️✨</span>عرفت الصفات الأربعة! ربنا يجعلنا من الناجين`;$("#keyFb").className="fb ok";$("#keyFb").innerHTML=`<button class="btn ghost sm" onclick="sc=0;showScene()">العب تاني</button>`;markDone("keys");confetti(50);return}
+  const s=SCENES[sc];$("#scene").innerHTML=`<span class="e">${s.e}</span>${s.t}`;$("#keyFb").textContent="";locked=false;
+}
+$$(".key").forEach(b=>b.onclick=()=>{
+  if(locked||sc>=SCENES.length)return;const s=SCENES[sc];
+  if(+b.dataset.k===s.k){locked=true;addStar();$("#keyFb").className="fb ok";$("#keyFb").textContent=`صح! دي صفة «${KEYS[s.k]}» ✅`;setTimeout(()=>{sc++;showScene()},1300)}
+  else{buzz();$("#keyFb").className="fb no";$("#keyFb").textContent="قريب.. بس فكّر تاني 😉"}
+});
+showScene();
+
+/* كسبان ولا خسران */
+let si=0,sLock=false,sItems=shuffle(SORT);
+function showSort(){
+  $("#sortProg").style.width=(si/sItems.length*100)+"%";
+  if(si>=sItems.length){$("#sortScene").innerHTML=`<span class="e">🏆</span>عرفت تفرّق بين الكسب والخسارة!`;$("#sortFb").className="fb ok";$("#sortFb").innerHTML=`<button class="btn ghost sm" onclick="si=0;sItems=shuffle(SORT);showSort()">العب تاني</button>`;markDone("sort");confetti(50);return}
+  const s=sItems[si];sLock=false;$("#sortScene").innerHTML=`<span class="e">${s.e}</span>${s.t}`;$("#sortFb").textContent="";
+}
+function sortAns(w){if(sLock||si>=sItems.length)return;const s=sItems[si];
+  if(w===s.w){sLock=true;addStar();$("#sortFb").className="fb ok";$("#sortFb").textContent=`صح! ${s.why}`;setTimeout(()=>{si++;showSort()},1400)}
+  else{buzz();$("#sortFb").className="fb no";$("#sortFb").textContent="فكّر تاني.. ده بيقرّبك من الكسب ولا الخسارة؟ 🤔"}}
+$("#sortWin").onclick=()=>sortAns(1);$("#sortLose").onclick=()=>sortAns(0);
+showSort();
+
+/* صح ولا غلط */
+let tfi=0,tfLock=false;
+function showTF(){
+  $("#tfProg").style.width=(tfi/TF.length*100)+"%";
+  if(tfi>=TF.length){$("#tfScene").innerHTML=`<span class="e">🌟</span>خلّصت كل الأسئلة!`;$("#tfFb").className="fb ok";$("#tfFb").innerHTML=`<button class="btn ghost sm" onclick="tfi=0;showTF()">العب تاني</button>`;markDone("tf");confetti(50);return}
+  tfLock=false;$("#tfScene").innerHTML=`<span class="e">🤔</span>${TF[tfi].t}`;$("#tfFb").textContent="";
+}
+function tfAns(v){if(tfLock||tfi>=TF.length)return;const q=TF[tfi];
+  if(v===q.a){tfLock=true;addStar();$("#tfFb").className="fb ok";$("#tfFb").textContent=q.why;setTimeout(()=>{tfi++;showTF()},1800)}
+  else{buzz();$("#tfFb").className="fb no";$("#tfFb").textContent="لأ.. فكّر تاني 💪"}}
+$("#tfT").onclick=()=>tfAns(true);$("#tfF").onclick=()=>tfAns(false);
+showTF();
+
+/* احفظ معايا */
+const HIDE=[[],[1,4,7,9,13],[0,2,4,5,7,9,11,13],WORDS.map((_,i)=>i)];
+function mem(l){
+  renderAyat($("#ayatMem"),s=>{if(s.classList.contains("hide"))s.classList.toggle("peek")},(s,w,i)=>{if(HIDE[l].includes(i))s.classList.add("hide")});
+  $$("#memLevels .chip").forEach(c=>c.classList.toggle("on",+c.dataset.l===l));
+}
+$$("#memLevels .chip").forEach(c=>c.onclick=()=>mem(+c.dataset.l));mem(0);
+let memGiven=false;
+$("#memDone").onclick=()=>{if(!memGiven){memGiven=true;addStar(5);markDone("mem");confetti(70);$("#memDone").textContent="🌟 ما شاء الله! +5 نجوم"}};
+
+/* =========================================================
+   المسابقة والشهادة
+   ========================================================= */
+let qi=0,qLock=false;
+function showQ(){
+  $("#qProg").style.width=(qi/QUIZ.length*100)+"%";
+  if(qi>=QUIZ.length){$("#qText").textContent="خلّصت المسابقة! 🏆";$("#qOpts").innerHTML="";$("#qFb").className="fb ok";$("#qFb").innerHTML=`فاضل الواجب وبعده الشهادة 🎓 <button class="btn gold sm" onclick="go(6)">الواجب</button>`;confetti(60);return}
+  const q=QUIZ[qi];$("#qText").textContent=`${qi+1}. ${q.q}`;$("#qFb").textContent="";qLock=false;
+  $("#qOpts").innerHTML="";q.o.forEach((o,j)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=()=>{if(qLock)return;
+      if(j===q.c){qLock=true;b.classList.add("right");addStar();$("#qFb").className="fb ok";$("#qFb").textContent="إجابة صح! 👏";setTimeout(()=>{qi++;showQ()},1100)}
+      else{shakeEl(b);buzz();$("#qFb").className="fb no";$("#qFb").textContent="حاول تاني 💪"}};
+    $("#qOpts").appendChild(b)});
+}
+showQ();
+
+$("#certDate").textContent=new Date().toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});
+$("#mk").onclick=()=>{const n=$("#nm").value.trim()||"البطل";$("#certName").textContent=n;$("#certStars").textContent="⭐".repeat(Math.min(5,Math.max(1,Math.round(stars/15))))+`  (${stars} نجمة)`;confetti(90);ding(990,.3)};
+$("#certStars").textContent="⭐⭐⭐⭐⭐";
+</script>
+</body>
+</html>
